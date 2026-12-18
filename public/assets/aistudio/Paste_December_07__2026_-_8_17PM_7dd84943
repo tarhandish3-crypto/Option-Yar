@@ -1,0 +1,880 @@
+<div class="ag-root-wrapper ag-layout-normal ag-rtl" role="presentation">
+                <!--AG-GRID-HEADER-DROP-ZONES--><div class="ag-column-drop-wrapper" role="presentation"><div class="ag-unselectable ag-column-drop ag-column-drop-horizontal ag-focus-managed ag-column-drop-empty ag-hidden" role="presentation"><div aria-hidden="true" class="ag-column-drop-title-bar ag-column-drop-horizontal-title-bar"><span class="ag-icon ag-icon-group ag-column-drop-icon ag-column-drop-horizontal-icon" unselectable="on" role="presentation"></span></div><div class="ag-column-drop-list ag-column-drop-horizontal-list" role="listbox" aria-label="Row Groups"><span class="ag-column-drop-empty-message ag-column-drop-horizontal-empty-message">Drag here to set row groups</span></div></div><div class="ag-unselectable ag-column-drop ag-column-drop-horizontal ag-focus-managed ag-column-drop-empty ag-hidden" role="presentation"><div aria-hidden="true" class="ag-column-drop-title-bar ag-column-drop-horizontal-title-bar"><span class="ag-icon ag-icon-pivot ag-column-drop-icon ag-column-drop-horizontal-icon" unselectable="on" role="presentation"></span></div><div class="ag-column-drop-list ag-column-drop-horizontal-list" role="listbox" aria-label="Column Labels"><span class="ag-column-drop-empty-message ag-column-drop-horizontal-empty-message">Drag here to set column labels</span></div></div></div>
+                <div class="ag-root-wrapper-body ag-layout-normal ag-focus-managed" ref="rootWrapperBody" role="presentation"><div class="ag-tab-guard ag-tab-guard-top" role="presentation" tabindex="0"></div>
+                    <!--AG-GRID-BODY--><div class="ag-root ag-unselectable ag-layout-normal" role="grid" ref="gridBody" aria-colcount="32" aria-multiselectable="true" aria-rowcount="12">
+        <!--AG-HEADER-ROOT--><div class="ag-header ag-focus-managed ag-pivot-off" role="presentation" ref="gridHeader" style="height: 33px; min-height: 33px;"><div class="ag-pinned-left-header" role="presentation" style="width: 105px; max-width: 105px; min-width: 105px;"><div class="ag-header-row ag-header-row-column" role="row" aria-rowindex="1" style="top: 0px; height: 32px; width: 96px;"><div class="ag-header-cell ag-header-cell-sortable ag-focus-managed" role="columnheader" tabindex="-1" col-id="operation" aria-sort="none" aria-description="Press ENTER to sort." aria-colindex="32" style="width: 96px; left: 0px;">
+            <div ref="eResize" class="ag-header-cell-resize ag-hidden" role="presentation"></div><div role="presentation" class="ag-labeled ag-label-align-right ag-checkbox ag-input-field ag-header-select-all ag-hidden">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-355-input" tabindex="-1">
+                </div>
+            </div>
+            <div ref="eHeaderCompWrapper" class="ag-header-cell-comp-wrapper" role="presentation"><div class="ag-cell-label-container ag-header-cell-sorted-none" role="presentation">
+            
+            <div ref="eLabel" class="ag-header-cell-label" role="presentation">
+                <span ref="eText" class="ag-header-cell-text">عملیات</span>
+                <span ref="eFilter" class="ag-header-icon ag-header-label-icon ag-filter-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-filter" unselectable="on" role="presentation"></span></span>
+                <!--AG-SORT-INDICATOR--><span class="ag-sort-indicator-container" ref="eSortIndicator">
+            <span ref="eSortOrder" class="ag-sort-indicator-icon ag-sort-order ag-hidden" aria-hidden="true"></span>
+            <span ref="eSortAsc" class="ag-sort-indicator-icon ag-sort-ascending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-up-outlined sc-gridHeaderSortIcon -asc"></i></span>
+            <span ref="eSortDesc" class="ag-sort-indicator-icon ag-sort-descending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-down-outlined sc-gridHeaderSortIcon -desc"></i></span>
+            <span ref="eSortMixed" class="ag-sort-indicator-icon ag-sort-mixed-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+            <span ref="eSortNone" class="ag-sort-indicator-icon ag-sort-none-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+        </span>
+            </div>
+        </div></div>
+        </div></div></div><div class="ag-header-viewport" role="presentation">
+            <div class="ag-header-container" ref="eCenterContainer" role="rowgroup" style="width: 2186px; transform: translateX(0px);"><div class="ag-header-row ag-header-row-column" role="row" aria-rowindex="1" style="top: 0px; height: 32px; width: 2186px;"><div class="ag-header-cell ag-header-cell-sortable ag-focus-managed" role="columnheader" tabindex="-1" col-id="optionSide" aria-sort="none" aria-description="Press ENTER to sort." aria-colindex="2" style="width: 150px; left: 2036px;">
+            <div ref="eResize" class="ag-header-cell-resize" role="presentation"></div><div role="presentation" class="ag-labeled ag-label-align-right ag-checkbox ag-input-field ag-header-select-all ag-hidden">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-359-input" tabindex="-1">
+                </div>
+            </div>
+            <div ref="eHeaderCompWrapper" class="ag-header-cell-comp-wrapper" role="presentation"><client-searchable-dropdown-column-renderer _nghost-ykk-c120="" class="ng-star-inserted"><div _ngcontent-ykk-c120="" role="presentation" class="ag-cell-label-container"><div _ngcontent-ykk-c120="" role="presentation" class="ag-header-cell-label"><section _ngcontent-ykk-c120=""><span _ngcontent-ykk-c120="" class="ag-header-cell-text">نوع قرارداد</span><button _ngcontent-ykk-c120="" c-k-btn-icon="" iconname="search-normal-2-outlined" buttontype="ghost" buttonsize="free" iconcolor="quaternary" hovericoncolor="primary" class="c-searchBtn -is-free -is-ghost -is-null-icon-size -is-primary-hover-icon-color -is-quaternary-icon-color -is-round-shape ng-star-inserted" _nghost-ykk-c79=""><!----><c-k-icon _ngcontent-ykk-c79="" iconwrapperclass="o-bIWrapper -is-svg" _nghost-ykk-c74="" class="o-iconComponent ng-star-inserted"><div _ngcontent-ykk-c74="" class="-is-svg o-bIWrapper o-componentIconWrapper"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><g transform="translate(-1233 -417)"><path fill="none" opacity="0" class="path-1" d="M-944.939,239.619h16v16h-16Z" transform="translate(2177.939 177.381)"></path><path fill="#000" class="path-2" d="M-932.895,250.774l2.683,2.682-.889.889-2.683-2.682a5.64,5.64,0,0,1-7.924-.889,5.64,5.64,0,0,1,.889-7.924,5.639,5.639,0,0,1,7.924.889A5.638,5.638,0,0,1-932.895,250.774Zm-1.257-.465a4.383,4.383,0,0,0-.094-6.2,4.383,4.383,0,0,0-6.2.094,4.383,4.383,0,0,0,.094,6.2,4.384,4.384,0,0,0,6.1,0Z" transform="translate(2177.717 177.159)"></path></g></svg>
+</div></c-k-icon><!----><!----><!----><!----></button><!----><!----><!----></section><div _ngcontent-ykk-c120="" class="ag-sort-indicator-container"><span _ngcontent-ykk-c120="" class="ag-sort-indicator-icon ag-header-icon ag-header-label-icon ag-sort-order ag-hidden"></span><span _ngcontent-ykk-c120="" class="ag-sort-indicator-icon ag-header-icon ag-header-label-icon ag-sort-ascending-icon ag-hidden"><i _ngcontent-ykk-c120="" class="c-fontIcon-sort-up-outlined sc-gridHeaderSortIcon -asc"></i></span><span _ngcontent-ykk-c120="" class="ag-sort-indicator-icon ag-header-icon ag-header-label-icon ag-sort-descending-icon ag-hidden"><i _ngcontent-ykk-c120="" class="c-fontIcon-sort-down-outlined sc-gridHeaderSortIcon -desc"></i></span></div></div></div><!----></client-searchable-dropdown-column-renderer></div>
+        </div><div class="ag-header-cell ag-header-cell-sortable ag-focus-managed" role="columnheader" tabindex="-1" col-id="strikePrice" aria-sort="none" aria-description="Press ENTER to sort." aria-colindex="3" style="width: 88px; left: 1948px;">
+            <div ref="eResize" class="ag-header-cell-resize" role="presentation"></div><div role="presentation" class="ag-labeled ag-label-align-right ag-checkbox ag-input-field ag-header-select-all ag-hidden">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-361-input" tabindex="-1">
+                </div>
+            </div>
+            <div ref="eHeaderCompWrapper" class="ag-header-cell-comp-wrapper" role="presentation"><div class="ag-cell-label-container ag-header-cell-sorted-none" role="presentation">
+            
+            <div ref="eLabel" class="ag-header-cell-label" role="presentation">
+                <span ref="eText" class="ag-header-cell-text">قیمت اعمال</span>
+                <span ref="eFilter" class="ag-header-icon ag-header-label-icon ag-filter-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-filter" unselectable="on" role="presentation"></span></span>
+                <!--AG-SORT-INDICATOR--><span class="ag-sort-indicator-container" ref="eSortIndicator">
+            <span ref="eSortOrder" class="ag-sort-indicator-icon ag-sort-order ag-hidden" aria-hidden="true"></span>
+            <span ref="eSortAsc" class="ag-sort-indicator-icon ag-sort-ascending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-up-outlined sc-gridHeaderSortIcon -asc"></i></span>
+            <span ref="eSortDesc" class="ag-sort-indicator-icon ag-sort-descending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-down-outlined sc-gridHeaderSortIcon -desc"></i></span>
+            <span ref="eSortMixed" class="ag-sort-indicator-icon ag-sort-mixed-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+            <span ref="eSortNone" class="ag-sort-indicator-icon ag-sort-none-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+        </span>
+            </div>
+        </div></div>
+        </div><div class="ag-header-cell ag-header-cell-sortable ag-focus-managed" role="columnheader" tabindex="-1" col-id="cSize" aria-sort="none" aria-description="Press ENTER to sort." aria-colindex="4" style="width: 64px; left: 1884px;">
+            <div ref="eResize" class="ag-header-cell-resize" role="presentation"></div><div role="presentation" class="ag-labeled ag-label-align-right ag-checkbox ag-input-field ag-header-select-all ag-hidden">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-365-input" tabindex="-1">
+                </div>
+            </div>
+            <div ref="eHeaderCompWrapper" class="ag-header-cell-comp-wrapper" role="presentation"><div class="ag-cell-label-container ag-header-cell-sorted-none" role="presentation">
+            
+            <div ref="eLabel" class="ag-header-cell-label" role="presentation">
+                <span ref="eText" class="ag-header-cell-text">اندازه قرارداد</span>
+                <span ref="eFilter" class="ag-header-icon ag-header-label-icon ag-filter-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-filter" unselectable="on" role="presentation"></span></span>
+                <!--AG-SORT-INDICATOR--><span class="ag-sort-indicator-container" ref="eSortIndicator">
+            <span ref="eSortOrder" class="ag-sort-indicator-icon ag-sort-order ag-hidden" aria-hidden="true"></span>
+            <span ref="eSortAsc" class="ag-sort-indicator-icon ag-sort-ascending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-up-outlined sc-gridHeaderSortIcon -asc"></i></span>
+            <span ref="eSortDesc" class="ag-sort-indicator-icon ag-sort-descending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-down-outlined sc-gridHeaderSortIcon -desc"></i></span>
+            <span ref="eSortMixed" class="ag-sort-indicator-icon ag-sort-mixed-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+            <span ref="eSortNone" class="ag-sort-indicator-icon ag-sort-none-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+        </span>
+            </div>
+        </div></div>
+        </div><div class="ag-header-cell ag-header-cell-sortable ag-focus-managed" role="columnheader" tabindex="-1" col-id="buyCount" aria-sort="none" aria-description="Press ENTER to sort." aria-colindex="5" style="width: 80px; left: 1804px;">
+            <div ref="eResize" class="ag-header-cell-resize" role="presentation"></div><div role="presentation" class="ag-labeled ag-label-align-right ag-checkbox ag-input-field ag-header-select-all ag-hidden">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-369-input" tabindex="-1">
+                </div>
+            </div>
+            <div ref="eHeaderCompWrapper" class="ag-header-cell-comp-wrapper" role="presentation"><div class="ag-cell-label-container ag-header-cell-sorted-none" role="presentation">
+            
+            <div ref="eLabel" class="ag-header-cell-label" role="presentation">
+                <span ref="eText" class="ag-header-cell-text">موقعیت خرید</span>
+                <span ref="eFilter" class="ag-header-icon ag-header-label-icon ag-filter-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-filter" unselectable="on" role="presentation"></span></span>
+                <!--AG-SORT-INDICATOR--><span class="ag-sort-indicator-container" ref="eSortIndicator">
+            <span ref="eSortOrder" class="ag-sort-indicator-icon ag-sort-order ag-hidden" aria-hidden="true"></span>
+            <span ref="eSortAsc" class="ag-sort-indicator-icon ag-sort-ascending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-up-outlined sc-gridHeaderSortIcon -asc"></i></span>
+            <span ref="eSortDesc" class="ag-sort-indicator-icon ag-sort-descending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-down-outlined sc-gridHeaderSortIcon -desc"></i></span>
+            <span ref="eSortMixed" class="ag-sort-indicator-icon ag-sort-mixed-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+            <span ref="eSortNone" class="ag-sort-indicator-icon ag-sort-none-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+        </span>
+            </div>
+        </div></div>
+        </div><div class="ag-header-cell ag-header-cell-sortable ag-focus-managed" role="columnheader" tabindex="-1" col-id="sellCount" aria-sort="none" aria-description="Press ENTER to sort." aria-colindex="7" style="width: 80px; left: 1616px;">
+            <div ref="eResize" class="ag-header-cell-resize" role="presentation"></div><div role="presentation" class="ag-labeled ag-label-align-right ag-checkbox ag-input-field ag-header-select-all ag-hidden">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-373-input" tabindex="-1">
+                </div>
+            </div>
+            <div ref="eHeaderCompWrapper" class="ag-header-cell-comp-wrapper" role="presentation"><div class="ag-cell-label-container ag-header-cell-sorted-none" role="presentation">
+            
+            <div ref="eLabel" class="ag-header-cell-label" role="presentation">
+                <span ref="eText" class="ag-header-cell-text">موقعیت فروش</span>
+                <span ref="eFilter" class="ag-header-icon ag-header-label-icon ag-filter-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-filter" unselectable="on" role="presentation"></span></span>
+                <!--AG-SORT-INDICATOR--><span class="ag-sort-indicator-container" ref="eSortIndicator">
+            <span ref="eSortOrder" class="ag-sort-indicator-icon ag-sort-order ag-hidden" aria-hidden="true"></span>
+            <span ref="eSortAsc" class="ag-sort-indicator-icon ag-sort-ascending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-up-outlined sc-gridHeaderSortIcon -asc"></i></span>
+            <span ref="eSortDesc" class="ag-sort-indicator-icon ag-sort-descending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-down-outlined sc-gridHeaderSortIcon -desc"></i></span>
+            <span ref="eSortMixed" class="ag-sort-indicator-icon ag-sort-mixed-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+            <span ref="eSortNone" class="ag-sort-indicator-icon ag-sort-none-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+        </span>
+            </div>
+        </div></div>
+        </div><div class="ag-header-cell ag-header-cell-sortable ag-focus-managed" role="columnheader" tabindex="-1" col-id="marketLastPrice" aria-sort="none" aria-description="Press ENTER to sort." aria-colindex="6" style="width: 108px; left: 1696px;">
+            <div ref="eResize" class="ag-header-cell-resize" role="presentation"></div><div role="presentation" class="ag-labeled ag-label-align-right ag-checkbox ag-input-field ag-header-select-all ag-hidden">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-377-input" tabindex="-1">
+                </div>
+            </div>
+            <div ref="eHeaderCompWrapper" class="ag-header-cell-comp-wrapper" role="presentation"><div class="ag-cell-label-container ag-header-cell-sorted-none" role="presentation">
+            
+            <div ref="eLabel" class="ag-header-cell-label" role="presentation">
+                <span ref="eText" class="ag-header-cell-text">آخرین قیمت</span>
+                <span ref="eFilter" class="ag-header-icon ag-header-label-icon ag-filter-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-filter" unselectable="on" role="presentation"></span></span>
+                <!--AG-SORT-INDICATOR--><span class="ag-sort-indicator-container" ref="eSortIndicator">
+            <span ref="eSortOrder" class="ag-sort-indicator-icon ag-sort-order ag-hidden" aria-hidden="true"></span>
+            <span ref="eSortAsc" class="ag-sort-indicator-icon ag-sort-ascending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-up-outlined sc-gridHeaderSortIcon -asc"></i></span>
+            <span ref="eSortDesc" class="ag-sort-indicator-icon ag-sort-descending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-down-outlined sc-gridHeaderSortIcon -desc"></i></span>
+            <span ref="eSortMixed" class="ag-sort-indicator-icon ag-sort-mixed-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+            <span ref="eSortNone" class="ag-sort-indicator-icon ag-sort-none-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+        </span>
+            </div>
+        </div></div>
+        </div><div class="ag-header-cell ag-header-cell-sortable ag-focus-managed" role="columnheader" tabindex="-1" col-id="todayValue" aria-sort="none" aria-description="Press ENTER to sort." aria-colindex="9" style="width: 80px; left: 1536px;">
+            <div ref="eResize" class="ag-header-cell-resize" role="presentation"></div><div role="presentation" class="ag-labeled ag-label-align-right ag-checkbox ag-input-field ag-header-select-all ag-hidden">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-381-input" tabindex="-1">
+                </div>
+            </div>
+            <div ref="eHeaderCompWrapper" class="ag-header-cell-comp-wrapper" role="presentation"><div class="ag-cell-label-container ag-header-cell-sorted-none" role="presentation">
+            
+            <div ref="eLabel" class="ag-header-cell-label" role="presentation">
+                <span ref="eText" class="ag-header-cell-text">ارزش فعلی</span>
+                <span ref="eFilter" class="ag-header-icon ag-header-label-icon ag-filter-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-filter" unselectable="on" role="presentation"></span></span>
+                <!--AG-SORT-INDICATOR--><span class="ag-sort-indicator-container" ref="eSortIndicator">
+            <span ref="eSortOrder" class="ag-sort-indicator-icon ag-sort-order ag-hidden" aria-hidden="true"></span>
+            <span ref="eSortAsc" class="ag-sort-indicator-icon ag-sort-ascending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-up-outlined sc-gridHeaderSortIcon -asc"></i></span>
+            <span ref="eSortDesc" class="ag-sort-indicator-icon ag-sort-descending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-down-outlined sc-gridHeaderSortIcon -desc"></i></span>
+            <span ref="eSortMixed" class="ag-sort-indicator-icon ag-sort-mixed-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+            <span ref="eSortNone" class="ag-sort-indicator-icon ag-sort-none-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+        </span>
+            </div>
+        </div></div>
+        </div><div class="ag-header-cell ag-header-cell-sortable ag-focus-managed" role="columnheader" tabindex="-1" col-id="executedPrice" aria-sort="none" aria-description="Press ENTER to sort." aria-colindex="10" style="width: 88px; left: 1448px;">
+            <div ref="eResize" class="ag-header-cell-resize" role="presentation"></div><div role="presentation" class="ag-labeled ag-label-align-right ag-checkbox ag-input-field ag-header-select-all ag-hidden">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-385-input" tabindex="-1">
+                </div>
+            </div>
+            <div ref="eHeaderCompWrapper" class="ag-header-cell-comp-wrapper" role="presentation"><div class="ag-cell-label-container ag-header-cell-sorted-none" role="presentation">
+            
+            <div ref="eLabel" class="ag-header-cell-label" role="presentation">
+                <span ref="eText" class="ag-header-cell-text">میانگین قیمت</span>
+                <span ref="eFilter" class="ag-header-icon ag-header-label-icon ag-filter-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-filter" unselectable="on" role="presentation"></span></span>
+                <!--AG-SORT-INDICATOR--><span class="ag-sort-indicator-container" ref="eSortIndicator">
+            <span ref="eSortOrder" class="ag-sort-indicator-icon ag-sort-order ag-hidden" aria-hidden="true"></span>
+            <span ref="eSortAsc" class="ag-sort-indicator-icon ag-sort-ascending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-up-outlined sc-gridHeaderSortIcon -asc"></i></span>
+            <span ref="eSortDesc" class="ag-sort-indicator-icon ag-sort-descending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-down-outlined sc-gridHeaderSortIcon -desc"></i></span>
+            <span ref="eSortMixed" class="ag-sort-indicator-icon ag-sort-mixed-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+            <span ref="eSortNone" class="ag-sort-indicator-icon ag-sort-none-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+        </span>
+            </div>
+        </div></div>
+        </div><div class="ag-header-cell ag-header-cell-sortable ag-focus-managed" role="columnheader" tabindex="-1" col-id="breakEvenPrice" aria-sort="none" aria-description="Press ENTER to sort." aria-colindex="11" style="width: 88px; left: 1360px;">
+            <div ref="eResize" class="ag-header-cell-resize" role="presentation"></div><div role="presentation" class="ag-labeled ag-label-align-right ag-checkbox ag-input-field ag-header-select-all ag-hidden">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-389-input" tabindex="-1">
+                </div>
+            </div>
+            <div ref="eHeaderCompWrapper" class="ag-header-cell-comp-wrapper" role="presentation"><div class="ag-cell-label-container ag-header-cell-sorted-none" role="presentation">
+            
+            <div ref="eLabel" class="ag-header-cell-label" role="presentation">
+                <span ref="eText" class="ag-header-cell-text">ق سر به سر</span>
+                <span ref="eFilter" class="ag-header-icon ag-header-label-icon ag-filter-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-filter" unselectable="on" role="presentation"></span></span>
+                <!--AG-SORT-INDICATOR--><span class="ag-sort-indicator-container" ref="eSortIndicator">
+            <span ref="eSortOrder" class="ag-sort-indicator-icon ag-sort-order ag-hidden" aria-hidden="true"></span>
+            <span ref="eSortAsc" class="ag-sort-indicator-icon ag-sort-ascending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-up-outlined sc-gridHeaderSortIcon -asc"></i></span>
+            <span ref="eSortDesc" class="ag-sort-indicator-icon ag-sort-descending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-down-outlined sc-gridHeaderSortIcon -desc"></i></span>
+            <span ref="eSortMixed" class="ag-sort-indicator-icon ag-sort-mixed-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+            <span ref="eSortNone" class="ag-sort-indicator-icon ag-sort-none-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+        </span>
+            </div>
+        </div></div>
+        </div><div class="ag-header-cell ag-header-cell-sortable ag-focus-managed" role="columnheader" tabindex="-1" col-id="breakEvenRelativePercentage" aria-sort="none" aria-description="Press ENTER to sort." aria-colindex="13" style="width: 80px; left: 1280px;">
+            <div ref="eResize" class="ag-header-cell-resize" role="presentation"></div><div role="presentation" class="ag-labeled ag-label-align-right ag-checkbox ag-input-field ag-header-select-all ag-hidden">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-393-input" tabindex="-1">
+                </div>
+            </div>
+            <div ref="eHeaderCompWrapper" class="ag-header-cell-comp-wrapper" role="presentation"><div class="ag-cell-label-container ag-header-cell-sorted-none" role="presentation">
+            
+            <div ref="eLabel" class="ag-header-cell-label" role="presentation">
+                <span ref="eText" class="ag-header-cell-text">% سر به سر نسبی</span>
+                <span ref="eFilter" class="ag-header-icon ag-header-label-icon ag-filter-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-filter" unselectable="on" role="presentation"></span></span>
+                <!--AG-SORT-INDICATOR--><span class="ag-sort-indicator-container" ref="eSortIndicator">
+            <span ref="eSortOrder" class="ag-sort-indicator-icon ag-sort-order ag-hidden" aria-hidden="true"></span>
+            <span ref="eSortAsc" class="ag-sort-indicator-icon ag-sort-ascending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-up-outlined sc-gridHeaderSortIcon -asc"></i></span>
+            <span ref="eSortDesc" class="ag-sort-indicator-icon ag-sort-descending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-down-outlined sc-gridHeaderSortIcon -desc"></i></span>
+            <span ref="eSortMixed" class="ag-sort-indicator-icon ag-sort-mixed-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+            <span ref="eSortNone" class="ag-sort-indicator-icon ag-sort-none-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+        </span>
+            </div>
+        </div></div>
+        </div><div class="ag-header-cell ag-header-cell-sortable ag-focus-managed" role="columnheader" tabindex="-1" col-id="totalProfit" aria-sort="none" aria-description="Press ENTER to sort." aria-colindex="14" style="width: 80px; left: 1200px;">
+            <div ref="eResize" class="ag-header-cell-resize" role="presentation"></div><div role="presentation" class="ag-labeled ag-label-align-right ag-checkbox ag-input-field ag-header-select-all ag-hidden">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-397-input" tabindex="-1">
+                </div>
+            </div>
+            <div ref="eHeaderCompWrapper" class="ag-header-cell-comp-wrapper" role="presentation"><div class="ag-cell-label-container ag-header-cell-sorted-none" role="presentation">
+            
+            <div ref="eLabel" class="ag-header-cell-label" role="presentation">
+                <span ref="eText" class="ag-header-cell-text">سود/زیان</span>
+                <span ref="eFilter" class="ag-header-icon ag-header-label-icon ag-filter-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-filter" unselectable="on" role="presentation"></span></span>
+                <!--AG-SORT-INDICATOR--><span class="ag-sort-indicator-container" ref="eSortIndicator">
+            <span ref="eSortOrder" class="ag-sort-indicator-icon ag-sort-order ag-hidden" aria-hidden="true"></span>
+            <span ref="eSortAsc" class="ag-sort-indicator-icon ag-sort-ascending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-up-outlined sc-gridHeaderSortIcon -asc"></i></span>
+            <span ref="eSortDesc" class="ag-sort-indicator-icon ag-sort-descending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-down-outlined sc-gridHeaderSortIcon -desc"></i></span>
+            <span ref="eSortMixed" class="ag-sort-indicator-icon ag-sort-mixed-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+            <span ref="eSortNone" class="ag-sort-indicator-icon ag-sort-none-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+        </span>
+            </div>
+        </div></div>
+        </div><div class="ag-header-cell ag-header-cell-sortable ag-focus-managed" role="columnheader" tabindex="-1" col-id="totalProfitPercentage" aria-sort="none" aria-description="Press ENTER to sort." aria-colindex="15" style="width: 80px; left: 1120px;">
+            <div ref="eResize" class="ag-header-cell-resize" role="presentation"></div><div role="presentation" class="ag-labeled ag-label-align-right ag-checkbox ag-input-field ag-header-select-all ag-hidden">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-401-input" tabindex="-1">
+                </div>
+            </div>
+            <div ref="eHeaderCompWrapper" class="ag-header-cell-comp-wrapper" role="presentation"><div class="ag-cell-label-container ag-header-cell-sorted-none" role="presentation">
+            
+            <div ref="eLabel" class="ag-header-cell-label" role="presentation">
+                <span ref="eText" class="ag-header-cell-text">% سود/زیان</span>
+                <span ref="eFilter" class="ag-header-icon ag-header-label-icon ag-filter-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-filter" unselectable="on" role="presentation"></span></span>
+                <!--AG-SORT-INDICATOR--><span class="ag-sort-indicator-container" ref="eSortIndicator">
+            <span ref="eSortOrder" class="ag-sort-indicator-icon ag-sort-order ag-hidden" aria-hidden="true"></span>
+            <span ref="eSortAsc" class="ag-sort-indicator-icon ag-sort-ascending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-up-outlined sc-gridHeaderSortIcon -asc"></i></span>
+            <span ref="eSortDesc" class="ag-sort-indicator-icon ag-sort-descending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-down-outlined sc-gridHeaderSortIcon -desc"></i></span>
+            <span ref="eSortMixed" class="ag-sort-indicator-icon ag-sort-mixed-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+            <span ref="eSortNone" class="ag-sort-indicator-icon ag-sort-none-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+        </span>
+            </div>
+        </div></div>
+        </div><div class="ag-header-cell ag-header-cell-sortable ag-focus-managed" role="columnheader" tabindex="-1" col-id="offsetValue" aria-sort="none" aria-description="Press ENTER to sort." aria-colindex="16" style="width: 80px; left: 1040px;">
+            <div ref="eResize" class="ag-header-cell-resize" role="presentation"></div><div role="presentation" class="ag-labeled ag-label-align-right ag-checkbox ag-input-field ag-header-select-all ag-hidden">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-405-input" tabindex="-1">
+                </div>
+            </div>
+            <div ref="eHeaderCompWrapper" class="ag-header-cell-comp-wrapper" role="presentation"><div class="ag-cell-label-container ag-header-cell-sorted-none" role="presentation">
+            
+            <div ref="eLabel" class="ag-header-cell-label" role="presentation">
+                <span ref="eText" class="ag-header-cell-text">ارزش آفست</span>
+                <span ref="eFilter" class="ag-header-icon ag-header-label-icon ag-filter-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-filter" unselectable="on" role="presentation"></span></span>
+                <!--AG-SORT-INDICATOR--><span class="ag-sort-indicator-container" ref="eSortIndicator">
+            <span ref="eSortOrder" class="ag-sort-indicator-icon ag-sort-order ag-hidden" aria-hidden="true"></span>
+            <span ref="eSortAsc" class="ag-sort-indicator-icon ag-sort-ascending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-up-outlined sc-gridHeaderSortIcon -asc"></i></span>
+            <span ref="eSortDesc" class="ag-sort-indicator-icon ag-sort-descending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-down-outlined sc-gridHeaderSortIcon -desc"></i></span>
+            <span ref="eSortMixed" class="ag-sort-indicator-icon ag-sort-mixed-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+            <span ref="eSortNone" class="ag-sort-indicator-icon ag-sort-none-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+        </span>
+            </div>
+        </div></div>
+        </div><div class="ag-header-cell ag-header-cell-sortable ag-focus-managed" role="columnheader" tabindex="-1" col-id="totalOffsetProfit" aria-sort="none" aria-description="Press ENTER to sort." aria-colindex="17" style="width: 80px; left: 960px;">
+            <div ref="eResize" class="ag-header-cell-resize" role="presentation"></div><div role="presentation" class="ag-labeled ag-label-align-right ag-checkbox ag-input-field ag-header-select-all ag-hidden">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-409-input" tabindex="-1">
+                </div>
+            </div>
+            <div ref="eHeaderCompWrapper" class="ag-header-cell-comp-wrapper" role="presentation"><div class="ag-cell-label-container ag-header-cell-sorted-none" role="presentation">
+            
+            <div ref="eLabel" class="ag-header-cell-label" role="presentation">
+                <span ref="eText" class="ag-header-cell-text">سود/زیان آفست</span>
+                <span ref="eFilter" class="ag-header-icon ag-header-label-icon ag-filter-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-filter" unselectable="on" role="presentation"></span></span>
+                <!--AG-SORT-INDICATOR--><span class="ag-sort-indicator-container" ref="eSortIndicator">
+            <span ref="eSortOrder" class="ag-sort-indicator-icon ag-sort-order ag-hidden" aria-hidden="true"></span>
+            <span ref="eSortAsc" class="ag-sort-indicator-icon ag-sort-ascending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-up-outlined sc-gridHeaderSortIcon -asc"></i></span>
+            <span ref="eSortDesc" class="ag-sort-indicator-icon ag-sort-descending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-down-outlined sc-gridHeaderSortIcon -desc"></i></span>
+            <span ref="eSortMixed" class="ag-sort-indicator-icon ag-sort-mixed-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+            <span ref="eSortNone" class="ag-sort-indicator-icon ag-sort-none-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+        </span>
+            </div>
+        </div></div>
+        </div><div class="ag-header-cell ag-header-cell-sortable ag-focus-managed" role="columnheader" tabindex="-1" col-id="totalOffsetProfitPercentage" aria-sort="none" aria-description="Press ENTER to sort." aria-colindex="18" style="width: 80px; left: 880px;">
+            <div ref="eResize" class="ag-header-cell-resize" role="presentation"></div><div role="presentation" class="ag-labeled ag-label-align-right ag-checkbox ag-input-field ag-header-select-all ag-hidden">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-415-input" tabindex="-1">
+                </div>
+            </div>
+            <div ref="eHeaderCompWrapper" class="ag-header-cell-comp-wrapper" role="presentation"><div class="ag-cell-label-container ag-header-cell-sorted-none" role="presentation">
+            
+            <div ref="eLabel" class="ag-header-cell-label" role="presentation">
+                <span ref="eText" class="ag-header-cell-text">% سود/زیان آفست</span>
+                <span ref="eFilter" class="ag-header-icon ag-header-label-icon ag-filter-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-filter" unselectable="on" role="presentation"></span></span>
+                <!--AG-SORT-INDICATOR--><span class="ag-sort-indicator-container" ref="eSortIndicator">
+            <span ref="eSortOrder" class="ag-sort-indicator-icon ag-sort-order ag-hidden" aria-hidden="true"></span>
+            <span ref="eSortAsc" class="ag-sort-indicator-icon ag-sort-ascending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-up-outlined sc-gridHeaderSortIcon -asc"></i></span>
+            <span ref="eSortDesc" class="ag-sort-indicator-icon ag-sort-descending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-down-outlined sc-gridHeaderSortIcon -desc"></i></span>
+            <span ref="eSortMixed" class="ag-sort-indicator-icon ag-sort-mixed-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+            <span ref="eSortNone" class="ag-sort-indicator-icon ag-sort-none-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+        </span>
+            </div>
+        </div></div>
+        </div><div class="ag-header-cell ag-header-cell-sortable ag-focus-managed" role="columnheader" tabindex="-1" col-id="blockedAmount" aria-sort="none" aria-description="Press ENTER to sort." aria-colindex="20" style="width: 80px; left: 800px;">
+            <div ref="eResize" class="ag-header-cell-resize" role="presentation"></div><div role="presentation" class="ag-labeled ag-label-align-right ag-checkbox ag-input-field ag-header-select-all ag-hidden">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-419-input" tabindex="-1">
+                </div>
+            </div>
+            <div ref="eHeaderCompWrapper" class="ag-header-cell-comp-wrapper" role="presentation"><div class="ag-cell-label-container ag-header-cell-sorted-none" role="presentation">
+            
+            <div ref="eLabel" class="ag-header-cell-label" role="presentation">
+                <span ref="eText" class="ag-header-cell-text">وجه تضمین مسدود شده</span>
+                <span ref="eFilter" class="ag-header-icon ag-header-label-icon ag-filter-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-filter" unselectable="on" role="presentation"></span></span>
+                <!--AG-SORT-INDICATOR--><span class="ag-sort-indicator-container" ref="eSortIndicator">
+            <span ref="eSortOrder" class="ag-sort-indicator-icon ag-sort-order ag-hidden" aria-hidden="true"></span>
+            <span ref="eSortAsc" class="ag-sort-indicator-icon ag-sort-ascending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-up-outlined sc-gridHeaderSortIcon -asc"></i></span>
+            <span ref="eSortDesc" class="ag-sort-indicator-icon ag-sort-descending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-down-outlined sc-gridHeaderSortIcon -desc"></i></span>
+            <span ref="eSortMixed" class="ag-sort-indicator-icon ag-sort-mixed-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+            <span ref="eSortNone" class="ag-sort-indicator-icon ag-sort-none-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+        </span>
+            </div>
+        </div></div>
+        </div><div class="ag-header-cell ag-header-cell-sortable ag-focus-managed" role="columnheader" tabindex="-1" col-id="remainingStrategyQuantity" aria-sort="none" aria-description="Press ENTER to sort." aria-colindex="21" style="width: 80px; left: 720px;">
+            <div ref="eResize" class="ag-header-cell-resize" role="presentation"></div><div role="presentation" class="ag-labeled ag-label-align-right ag-checkbox ag-input-field ag-header-select-all ag-hidden">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-423-input" tabindex="-1">
+                </div>
+            </div>
+            <div ref="eHeaderCompWrapper" class="ag-header-cell-comp-wrapper" role="presentation"><div class="ag-cell-label-container ag-header-cell-sorted-none" role="presentation">
+            
+            <div ref="eLabel" class="ag-header-cell-label" role="presentation">
+                <span ref="eText" class="ag-header-cell-text">مانده دارایی</span>
+                <span ref="eFilter" class="ag-header-icon ag-header-label-icon ag-filter-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-filter" unselectable="on" role="presentation"></span></span>
+                <!--AG-SORT-INDICATOR--><span class="ag-sort-indicator-container" ref="eSortIndicator">
+            <span ref="eSortOrder" class="ag-sort-indicator-icon ag-sort-order ag-hidden" aria-hidden="true"></span>
+            <span ref="eSortAsc" class="ag-sort-indicator-icon ag-sort-ascending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-up-outlined sc-gridHeaderSortIcon -asc"></i></span>
+            <span ref="eSortDesc" class="ag-sort-indicator-icon ag-sort-descending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-down-outlined sc-gridHeaderSortIcon -desc"></i></span>
+            <span ref="eSortMixed" class="ag-sort-indicator-icon ag-sort-mixed-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+            <span ref="eSortNone" class="ag-sort-indicator-icon ag-sort-none-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+        </span>
+            </div>
+        </div></div>
+        </div><div class="ag-header-cell ag-header-cell-sortable ag-focus-managed" role="columnheader" tabindex="-1" col-id="eDate" aria-sort="none" aria-description="Press ENTER to sort." aria-colindex="23" style="width: 80px; left: 640px;">
+            <div ref="eResize" class="ag-header-cell-resize" role="presentation"></div><div role="presentation" class="ag-labeled ag-label-align-right ag-checkbox ag-input-field ag-header-select-all ag-hidden">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-427-input" tabindex="-1">
+                </div>
+            </div>
+            <div ref="eHeaderCompWrapper" class="ag-header-cell-comp-wrapper" role="presentation"><div class="ag-cell-label-container ag-header-cell-sorted-none" role="presentation">
+            
+            <div ref="eLabel" class="ag-header-cell-label" role="presentation">
+                <span ref="eText" class="ag-header-cell-text">تاریخ پایان قرارداد</span>
+                <span ref="eFilter" class="ag-header-icon ag-header-label-icon ag-filter-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-filter" unselectable="on" role="presentation"></span></span>
+                <!--AG-SORT-INDICATOR--><span class="ag-sort-indicator-container" ref="eSortIndicator">
+            <span ref="eSortOrder" class="ag-sort-indicator-icon ag-sort-order ag-hidden" aria-hidden="true"></span>
+            <span ref="eSortAsc" class="ag-sort-indicator-icon ag-sort-ascending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-up-outlined sc-gridHeaderSortIcon -asc"></i></span>
+            <span ref="eSortDesc" class="ag-sort-indicator-icon ag-sort-descending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-down-outlined sc-gridHeaderSortIcon -desc"></i></span>
+            <span ref="eSortMixed" class="ag-sort-indicator-icon ag-sort-mixed-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+            <span ref="eSortNone" class="ag-sort-indicator-icon ag-sort-none-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+        </span>
+            </div>
+        </div></div>
+        </div><div class="ag-header-cell ag-header-cell-sortable ag-focus-managed" role="columnheader" tabindex="-1" col-id="remainCsDateDays" aria-sort="ascending" aria-description="Press ENTER to sort." aria-colindex="24" style="width: 80px; left: 560px;">
+            <div ref="eResize" class="ag-header-cell-resize" role="presentation"></div><div role="presentation" class="ag-labeled ag-label-align-right ag-checkbox ag-input-field ag-header-select-all ag-hidden">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-431-input" tabindex="-1">
+                </div>
+            </div>
+            <div ref="eHeaderCompWrapper" class="ag-header-cell-comp-wrapper" role="presentation"><div class="ag-cell-label-container ag-header-cell-sorted-asc" role="presentation">
+            
+            <div ref="eLabel" class="ag-header-cell-label" role="presentation">
+                <span ref="eText" class="ag-header-cell-text">روزهای مانده</span>
+                <span ref="eFilter" class="ag-header-icon ag-header-label-icon ag-filter-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-filter" unselectable="on" role="presentation"></span></span>
+                <!--AG-SORT-INDICATOR--><span class="ag-sort-indicator-container" ref="eSortIndicator">
+            <span ref="eSortOrder" class="ag-sort-indicator-icon ag-sort-order ag-hidden" aria-hidden="true">1</span>
+            <span ref="eSortAsc" class="ag-sort-indicator-icon ag-sort-ascending-icon" aria-hidden="true"><i class="c-fontIcon-sort-up-outlined sc-gridHeaderSortIcon -asc"></i></span>
+            <span ref="eSortDesc" class="ag-sort-indicator-icon ag-sort-descending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-down-outlined sc-gridHeaderSortIcon -desc"></i></span>
+            <span ref="eSortMixed" class="ag-sort-indicator-icon ag-sort-mixed-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+            <span ref="eSortNone" class="ag-sort-indicator-icon ag-sort-none-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+        </span>
+            </div>
+        </div></div>
+        </div><div class="ag-header-cell ag-header-cell-sortable ag-focus-managed" role="columnheader" tabindex="-1" col-id="csDate" aria-sort="none" aria-description="Press ENTER to sort." aria-colindex="25" style="width: 80px; left: 480px;">
+            <div ref="eResize" class="ag-header-cell-resize" role="presentation"></div><div role="presentation" class="ag-labeled ag-label-align-right ag-checkbox ag-input-field ag-header-select-all ag-hidden">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-435-input" tabindex="-1">
+                </div>
+            </div>
+            <div ref="eHeaderCompWrapper" class="ag-header-cell-comp-wrapper" role="presentation"><div class="ag-cell-label-container ag-header-cell-sorted-none" role="presentation">
+            
+            <div ref="eLabel" class="ag-header-cell-label" role="presentation">
+                <span ref="eText" class="ag-header-cell-text">تاریخ تسویه نقدی</span>
+                <span ref="eFilter" class="ag-header-icon ag-header-label-icon ag-filter-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-filter" unselectable="on" role="presentation"></span></span>
+                <!--AG-SORT-INDICATOR--><span class="ag-sort-indicator-container" ref="eSortIndicator">
+            <span ref="eSortOrder" class="ag-sort-indicator-icon ag-sort-order ag-hidden" aria-hidden="true"></span>
+            <span ref="eSortAsc" class="ag-sort-indicator-icon ag-sort-ascending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-up-outlined sc-gridHeaderSortIcon -asc"></i></span>
+            <span ref="eSortDesc" class="ag-sort-indicator-icon ag-sort-descending-icon ag-hidden" aria-hidden="true"><i class="c-fontIcon-sort-down-outlined sc-gridHeaderSortIcon -desc"></i></span>
+            <span ref="eSortMixed" class="ag-sort-indicator-icon ag-sort-mixed-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+            <span ref="eSortNone" class="ag-sort-indicator-icon ag-sort-none-icon ag-hidden" aria-hidden="true"><span class="ag-icon ag-icon-none" unselectable="on" role="presentation"></span></span>
+        </span>
+            </div>
+        </div></div>
+        </div></div></div>
+        </div><div class="ag-pinned-right-header" role="presentation" style="width: 140px; max-width: 140px; min-width: 140px;"><div class="ag-header-row ag-header-row-column" role="row" aria-rowindex="1" style="top: 0px; height: 32px; width: 140px;"><div class="ag-header-cell ag-header-cell-sortable -is-instrument ag-focus-managed" role="columnheader" tabindex="-1" col-id="instrumentName" aria-description="Press Space to toggle all rows selection (unchecked) Press ENTER to sort." aria-sort="none" aria-colindex="1" style="width: 140px; left: 0px;">
+            <div ref="eResize" class="ag-header-cell-resize" role="presentation"></div><div role="presentation" class="ag-labeled ag-label-align-right ag-checkbox ag-input-field ag-header-select-all">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-413-input" tabindex="-1">
+                </div>
+            </div>
+            <div ref="eHeaderCompWrapper" class="ag-header-cell-comp-wrapper" role="presentation"><client-searchable-text-input-column-renderer _nghost-ykk-c119="" class="o-searchableColumnRendererComponent ng-star-inserted"><div _ngcontent-ykk-c119="" role="presentation" class="ag-cell-label-container"><div _ngcontent-ykk-c119="" role="presentation" class="ag-header-cell-label"><section _ngcontent-ykk-c119="" class="ng-star-inserted"><span _ngcontent-ykk-c119="" class="ag-header-cell-text">نماد</span><button _ngcontent-ykk-c119="" c-k-btn-icon="" iconname="search-normal-2-outlined" buttontype="ghost" buttonsize="free" iconcolor="quaternary" hovericoncolor="primary" class="c-toggleBtn -is-open -is-free -is-ghost -is-null-icon-size -is-primary-hover-icon-color -is-quaternary-icon-color -is-round-shape" _nghost-ykk-c79=""><!----><c-k-icon _ngcontent-ykk-c79="" iconwrapperclass="o-bIWrapper -is-svg" _nghost-ykk-c74="" class="o-iconComponent ng-star-inserted"><div _ngcontent-ykk-c74="" class="-is-svg o-bIWrapper o-componentIconWrapper"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><g transform="translate(-1233 -417)"><path fill="none" opacity="0" class="path-1" d="M-944.939,239.619h16v16h-16Z" transform="translate(2177.939 177.381)"></path><path fill="#000" class="path-2" d="M-932.895,250.774l2.683,2.682-.889.889-2.683-2.682a5.64,5.64,0,0,1-7.924-.889,5.64,5.64,0,0,1,.889-7.924,5.639,5.639,0,0,1,7.924.889A5.638,5.638,0,0,1-932.895,250.774Zm-1.257-.465a4.383,4.383,0,0,0-.094-6.2,4.383,4.383,0,0,0-6.2.094,4.383,4.383,0,0,0,.094,6.2,4.384,4.384,0,0,0,6.1,0Z" transform="translate(2177.717 177.159)"></path></g></svg>
+</div></c-k-icon><!----><!----><!----><!----></button></section><!----><!----><div _ngcontent-ykk-c119="" class="ag-sort-indicator-container"><span _ngcontent-ykk-c119="" class="ag-sort-indicator-icon ag-header-icon ag-header-label-icon ag-sort-order ag-hidden"></span><span _ngcontent-ykk-c119="" class="ag-sort-indicator-icon ag-header-icon ag-header-label-icon ag-sort-ascending-icon ag-hidden"><i _ngcontent-ykk-c119="" class="c-fontIcon-sort-up-outlined sc-gridHeaderSortIcon -asc"></i></span><span _ngcontent-ykk-c119="" class="ag-sort-indicator-icon ag-header-icon ag-header-label-icon ag-sort-descending-icon ag-hidden"><i _ngcontent-ykk-c119="" class="c-fontIcon-sort-down-outlined sc-gridHeaderSortIcon -desc"></i></span></div></div></div></client-searchable-text-input-column-renderer></div>
+        </div></div></div></div>
+        <div class="ag-floating-top" ref="eTop" role="presentation" style="min-height: 0px; height: 0px; display: none; overflow-y: scroll;">
+            <!--AG-ROW-CONTAINER--><div class="ag-pinned-left-floating-top" ref="topLeftContainer" name="topLeft" role="presentation" style="width: 96px; max-width: 96px; min-width: 96px;"></div>
+            <!--AG-ROW-CONTAINER--><div class="ag-floating-top-viewport" ref="topCenterContainer" role="presentation" name="topCenter">
+                <div class="ag-floating-top-container" ref="eContainer" role="presentation" style="width: 2186px; transform: translateX(0px);"></div>
+            </div>
+            <!--AG-ROW-CONTAINER--><div class="ag-pinned-right-floating-top" ref="topRightContainer" name="topRight" role="presentation" style="width: 140px; max-width: 140px; min-width: 140px;"></div>
+            <!--AG-ROW-CONTAINER--><div class="ag-floating-top-full-width-container" ref="topFullWidthContainer" name="topFullWidth" role="presentation"></div>
+        </div>
+        <div class="ag-body-viewport ag-layout-normal ag-row-no-animation" ref="eBodyViewport" role="presentation">
+            <!--AG-ROW-CONTAINER--><div class="ag-pinned-left-cols-container" ref="leftContainer" name="left" role="rowgroup" style="height: 308px; width: 96px; max-width: 96px; min-width: 96px;"><div comp-id="438" style="transform: translateY(0px); height: 28px;" row-index="0" class="ag-row-even ag-row-no-focus ag-row ag-row-level-0 ag-row-position-absolute ag-row-first" aria-rowindex="2" aria-label="Press SPACE to select this row." role="row" row-id="IRO9BSDR6681"><div comp-id="457" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height ag-cell-last-left-pinned" aria-colindex="32" col-id="operation" role="gridcell" style="left: 0px; width: 96px;"><client-option-positions-operation-renderer _nghost-ykk-c341="" class="ng-star-inserted"><span _ngcontent-ykk-c341="" class="ng-star-inserted">تسویه</span><i _ngcontent-ykk-c341="" class="ng-star-inserted">|</i><span _ngcontent-ykk-c341="" class="ng-star-inserted">آفست</span><!----><!----><!----><!----></client-option-positions-operation-renderer></div></div><div comp-id="439" style="transform: translateY(28px); height: 28px;" row-index="1" class="ag-row-odd ag-row-no-focus ag-row ag-row-level-0 ag-row-position-absolute" aria-rowindex="3" aria-label="Press SPACE to select this row." role="row" row-id="IRO9BSDR6701"><div comp-id="482" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height ag-cell-last-left-pinned" aria-colindex="32" col-id="operation" role="gridcell" style="left: 0px; width: 96px;"><client-option-positions-operation-renderer _nghost-ykk-c341="" class="ng-star-inserted"><span _ngcontent-ykk-c341="" class="ng-star-inserted">تسویه</span><i _ngcontent-ykk-c341="" class="ng-star-inserted">|</i><span _ngcontent-ykk-c341="" class="ng-star-inserted">آفست</span><!----><!----><!----><!----></client-option-positions-operation-renderer></div></div><div comp-id="440" style="transform: translateY(56px); height: 28px;" row-index="2" class="ag-row-even ag-row-no-focus ag-row ag-row-level-0 ag-row-position-absolute" aria-rowindex="4" aria-label="Press SPACE to select this row." role="row" row-id="IRO9AHRM0G71"><div comp-id="507" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height ag-cell-last-left-pinned" aria-colindex="32" col-id="operation" role="gridcell" style="left: 0px; width: 96px;"><client-option-positions-operation-renderer _nghost-ykk-c341="" class="ng-star-inserted"><span _ngcontent-ykk-c341="" class="ng-star-inserted">تسویه</span><i _ngcontent-ykk-c341="" class="ng-star-inserted">|</i><span _ngcontent-ykk-c341="" class="ng-star-inserted">آفست</span><!----><!----><!----><!----></client-option-positions-operation-renderer></div></div><div comp-id="441" style="transform: translateY(84px); height: 28px;" row-index="3" class="ag-row-odd ag-row-no-focus ag-row ag-row-level-0 ag-row-position-absolute" aria-rowindex="5" aria-label="Press SPACE to select this row." role="row" row-id="IRO9AHRM0G91"><div comp-id="532" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height ag-cell-last-left-pinned" aria-colindex="32" col-id="operation" role="gridcell" style="left: 0px; width: 96px;"><client-option-positions-operation-renderer _nghost-ykk-c341="" class="ng-star-inserted"><span _ngcontent-ykk-c341="" class="ng-star-inserted">تسویه</span><i _ngcontent-ykk-c341="" class="ng-star-inserted">|</i><span _ngcontent-ykk-c341="" class="ng-star-inserted">آفست</span><!----><!----><!----><!----></client-option-positions-operation-renderer></div></div><div comp-id="442" style="transform: translateY(112px); height: 28px;" row-index="4" class="ag-row-even ag-row-no-focus ag-row ag-row-level-0 ag-row-position-absolute" aria-rowindex="6" aria-label="Press SPACE to select this row." role="row" row-id="IRO9SIPA0F71"><div comp-id="557" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height ag-cell-last-left-pinned" aria-colindex="32" col-id="operation" role="gridcell" style="left: 0px; width: 96px;"><client-option-positions-operation-renderer _nghost-ykk-c341="" class="ng-star-inserted"><span _ngcontent-ykk-c341="" class="ng-star-inserted">تسویه</span><i _ngcontent-ykk-c341="" class="ng-star-inserted">|</i><span _ngcontent-ykk-c341="" class="ng-star-inserted">آفست</span><!----><!----><!----><!----></client-option-positions-operation-renderer></div></div><div comp-id="443" style="transform: translateY(140px); height: 28px;" row-index="5" class="ag-row-odd ag-row-no-focus ag-row ag-row-level-0 ag-row-position-absolute" aria-rowindex="7" aria-label="Press SPACE to select this row." role="row" row-id="IRO9SIPA0F81"><div comp-id="582" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height ag-cell-last-left-pinned" aria-colindex="32" col-id="operation" role="gridcell" style="left: 0px; width: 96px;"><client-option-positions-operation-renderer _nghost-ykk-c341="" class="ng-star-inserted"><span _ngcontent-ykk-c341="" class="ng-star-inserted">تسویه</span><i _ngcontent-ykk-c341="" class="ng-star-inserted">|</i><span _ngcontent-ykk-c341="" class="ng-star-inserted">آفست</span><!----><!----><!----><!----></client-option-positions-operation-renderer></div></div><div comp-id="444" style="transform: translateY(168px); height: 28px;" row-index="6" class="ag-row-even ag-row-no-focus ag-row ag-row-level-0 ag-row-position-absolute" aria-rowindex="8" aria-label="Press SPACE to select this row." role="row" row-id="IROAPZAZ4521"><div comp-id="607" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height ag-cell-last-left-pinned" aria-colindex="32" col-id="operation" role="gridcell" style="left: 0px; width: 96px;"><client-option-positions-operation-renderer _nghost-ykk-c341="" class="ng-star-inserted"><span _ngcontent-ykk-c341="" class="ng-star-inserted">تسویه</span><i _ngcontent-ykk-c341="" class="ng-star-inserted">|</i><span _ngcontent-ykk-c341="" class="ng-star-inserted">آفست</span><!----><!----><!----><!----></client-option-positions-operation-renderer></div></div><div comp-id="445" style="transform: translateY(196px); height: 28px;" row-index="7" class="ag-row-odd ag-row-no-focus ag-row ag-row-level-0 ag-row-position-absolute" aria-rowindex="9" aria-label="Press SPACE to select this row." role="row" row-id="IROAPZAZ4561"><div comp-id="632" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height ag-cell-last-left-pinned" aria-colindex="32" col-id="operation" role="gridcell" style="left: 0px; width: 96px;"><client-option-positions-operation-renderer _nghost-ykk-c341="" class="ng-star-inserted"><span _ngcontent-ykk-c341="" class="ng-star-inserted">تسویه</span><i _ngcontent-ykk-c341="" class="ng-star-inserted">|</i><span _ngcontent-ykk-c341="" class="ng-star-inserted">آفست</span><!----><!----><!----><!----></client-option-positions-operation-renderer></div></div><div comp-id="446" style="transform: translateY(224px); height: 28px;" row-index="8" class="ag-row-even ag-row-no-focus ag-row ag-row-level-0 ag-row-position-absolute" aria-rowindex="10" aria-label="Press SPACE to select this row." role="row" row-id="IROAPZAZ4451"><div comp-id="657" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height ag-cell-last-left-pinned" aria-colindex="32" col-id="operation" role="gridcell" style="left: 0px; width: 96px;"><client-option-positions-operation-renderer _nghost-ykk-c341="" class="ng-star-inserted"><span _ngcontent-ykk-c341="" class="ng-star-inserted">تسویه</span><i _ngcontent-ykk-c341="" class="ng-star-inserted">|</i><span _ngcontent-ykk-c341="" class="ng-star-inserted">آفست</span><!----><!----><!----><!----></client-option-positions-operation-renderer></div></div></div>
+            <!--AG-ROW-CONTAINER--><div class="ag-center-cols-clipper" ref="centerContainer" role="presentation" name="center" style="height: 308px;">
+                <div class="ag-center-cols-viewport" ref="eViewport" role="presentation" style="height: calc(100% + 9px);">
+                    <div class="ag-center-cols-container" ref="eContainer" role="rowgroup" style="width: 2186px; height: 308px;"><div comp-id="447" style="transform: translateY(0px); height: 28px;" row-index="0" class="ag-row-even ag-row-no-focus ag-row ag-row-level-0 ag-row-position-absolute ag-row-first" aria-rowindex="2" aria-label="Press SPACE to select this row." role="row" row-id="IRO9BSDR6681"><div comp-id="458" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height u-c-buy" aria-colindex="2" col-id="optionSide" role="gridcell" style="left: 2036px; width: 150px;">اختیار خرید</div><div comp-id="459" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="3" col-id="strikePrice" role="gridcell" style="left: 1948px; width: 88px;">900</div><div comp-id="460" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="4" col-id="cSize" role="gridcell" style="left: 1884px; width: 64px;">1,000</div><div comp-id="461" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num u-c-buy" aria-colindex="5" col-id="buyCount" role="gridcell" style="left: 1804px; width: 80px;">90</div><div comp-id="462" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="6" col-id="marketLastPrice" role="gridcell" style="left: 1696px; width: 108px;"><span>
+    346
+    <span class="sc-percentage u-c-positive">
+      2.06%
+    </span>
+  </span></div><div comp-id="463" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num u-c-sell" aria-colindex="7" col-id="sellCount" role="gridcell" style="left: 1616px; width: 80px;">-</div><div comp-id="464" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="9" col-id="todayValue" role="gridcell" style="left: 1536px; width: 80px;"><span>
+    <span class="u-c-positive">
+      31,140,000
+    </span>
+  </span></div><div comp-id="465" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="10" col-id="executedPrice" role="gridcell" style="left: 1448px; width: 88px;">320</div><div comp-id="466" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="11" col-id="breakEvenPrice" role="gridcell" style="left: 1360px; width: 88px;">321</div><div comp-id="467" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="13" col-id="breakEvenRelativePercentage" role="gridcell" style="left: 1280px; width: 80px;"><span>
+    <span class="sc-percentage u-c-positive">
+      7.91%
+    </span>
+  </span></div><div comp-id="468" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="14" col-id="totalProfit" role="gridcell" style="left: 1200px; width: 80px;"><span>
+    <span class="u-c-positive">
+      2,282,346
+    </span>
+  </span></div><div comp-id="469" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="15" col-id="totalProfitPercentage" role="gridcell" style="left: 1120px; width: 80px;"><span>
+    <span class="sc-percentage u-c-positive">
+      7.91%
+    </span>
+  </span></div><div comp-id="470" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="16" col-id="offsetValue" role="gridcell" style="left: 1040px; width: 80px;"><span>
+    <span class="u-c-positive">
+      31,050,000
+    </span>
+  </span></div><div comp-id="471" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="17" col-id="totalOffsetProfit" role="gridcell" style="left: 960px; width: 80px;"><span>
+    <span class="u-c-positive">
+      2,192,346
+    </span>
+  </span></div><div comp-id="472" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="18" col-id="totalOffsetProfitPercentage" role="gridcell" style="left: 880px; width: 80px;"><span>
+    <span class="sc-percentage u-c-positive">
+      7.6%
+    </span>
+  </span></div><div comp-id="473" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="20" col-id="blockedAmount" role="gridcell" style="left: 800px; width: 80px;">0</div><div comp-id="474" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="21" col-id="remainingStrategyQuantity" role="gridcell" style="left: 720px; width: 80px;">0</div><div comp-id="475" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="23" col-id="eDate" role="gridcell" style="left: 640px; width: 80px;">1405/09/18</div><div comp-id="476" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="24" col-id="remainCsDateDays" role="gridcell" style="left: 560px; width: 80px;">2</div><div comp-id="477" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="25" col-id="csDate" role="gridcell" style="left: 480px; width: 80px;">1405/09/17</div></div><div comp-id="448" style="transform: translateY(28px); height: 28px;" row-index="1" class="ag-row-odd ag-row-no-focus ag-row ag-row-level-0 ag-row-position-absolute" aria-rowindex="3" aria-label="Press SPACE to select this row." role="row" row-id="IRO9BSDR6701"><div comp-id="483" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height u-c-buy" aria-colindex="2" col-id="optionSide" role="gridcell" style="left: 2036px; width: 150px;">اختیار خرید</div><div comp-id="484" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="3" col-id="strikePrice" role="gridcell" style="left: 1948px; width: 88px;">1,100</div><div comp-id="485" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="4" col-id="cSize" role="gridcell" style="left: 1884px; width: 64px;">1,000</div><div comp-id="486" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num u-c-buy" aria-colindex="5" col-id="buyCount" role="gridcell" style="left: 1804px; width: 80px;">-</div><div comp-id="487" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="6" col-id="marketLastPrice" role="gridcell" style="left: 1696px; width: 108px;"><span>
+    140
+    <span class="sc-percentage u-c-negative">
+      (4.76%)
+    </span>
+  </span></div><div comp-id="488" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num u-c-sell" aria-colindex="7" col-id="sellCount" role="gridcell" style="left: 1616px; width: 80px;">90</div><div comp-id="489" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="9" col-id="todayValue" role="gridcell" style="left: 1536px; width: 80px;"><span>
+    <span class="u-c-negative">
+      (12,600,000)
+    </span>
+  </span></div><div comp-id="490" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="10" col-id="executedPrice" role="gridcell" style="left: 1448px; width: 88px;">136</div><div comp-id="491" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="11" col-id="breakEvenPrice" role="gridcell" style="left: 1360px; width: 88px;">136</div><div comp-id="492" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="13" col-id="breakEvenRelativePercentage" role="gridcell" style="left: 1280px; width: 80px;"><span>
+    <span class="sc-percentage u-c-negative">
+      (3.3%)
+    </span>
+  </span></div><div comp-id="493" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="14" col-id="totalProfit" role="gridcell" style="left: 1200px; width: 80px;"><span>
+    <span class="u-c-negative">
+      (402,418)
+    </span>
+  </span></div><div comp-id="494" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="15" col-id="totalProfitPercentage" role="gridcell" style="left: 1120px; width: 80px;"><span>
+    <span class="sc-percentage u-c-negative">
+      (3.19%)
+    </span>
+  </span></div><div comp-id="495" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="16" col-id="offsetValue" role="gridcell" style="left: 1040px; width: 80px;"><span>
+    <span class="u-c-negative">
+      (14,760,000)
+    </span>
+  </span></div><div comp-id="496" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="17" col-id="totalOffsetProfit" role="gridcell" style="left: 960px; width: 80px;"><span>
+    <span class="u-c-negative">
+      (2,562,418)
+    </span>
+  </span></div><div comp-id="497" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="18" col-id="totalOffsetProfitPercentage" role="gridcell" style="left: 880px; width: 80px;"><span>
+    <span class="sc-percentage u-c-negative">
+      (17.36%)
+    </span>
+  </span></div><div comp-id="498" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="20" col-id="blockedAmount" role="gridcell" style="left: 800px; width: 80px;">0</div><div comp-id="499" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="21" col-id="remainingStrategyQuantity" role="gridcell" style="left: 720px; width: 80px;">90</div><div comp-id="500" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="23" col-id="eDate" role="gridcell" style="left: 640px; width: 80px;">1405/09/18</div><div comp-id="501" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="24" col-id="remainCsDateDays" role="gridcell" style="left: 560px; width: 80px;">2</div><div comp-id="502" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="25" col-id="csDate" role="gridcell" style="left: 480px; width: 80px;">1405/09/17</div></div><div comp-id="449" style="transform: translateY(56px); height: 28px;" row-index="2" class="ag-row-even ag-row-no-focus ag-row ag-row-level-0 ag-row-position-absolute" aria-rowindex="4" aria-label="Press SPACE to select this row." role="row" row-id="IRO9AHRM0G71"><div comp-id="508" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height u-c-buy" aria-colindex="2" col-id="optionSide" role="gridcell" style="left: 2036px; width: 150px;">اختیار خرید</div><div comp-id="509" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="3" col-id="strikePrice" role="gridcell" style="left: 1948px; width: 88px;">56,000</div><div comp-id="510" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="4" col-id="cSize" role="gridcell" style="left: 1884px; width: 64px;">1,000</div><div comp-id="511" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num u-c-buy" aria-colindex="5" col-id="buyCount" role="gridcell" style="left: 1804px; width: 80px;">5</div><div comp-id="512" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="6" col-id="marketLastPrice" role="gridcell" style="left: 1696px; width: 108px;"><span>
+    58,620
+    <span class="sc-percentage u-c-positive">
+      3.83%
+    </span>
+  </span></div><div comp-id="513" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num u-c-sell" aria-colindex="7" col-id="sellCount" role="gridcell" style="left: 1616px; width: 80px;">-</div><div comp-id="514" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="9" col-id="todayValue" role="gridcell" style="left: 1536px; width: 80px;"><span>
+    <span class="u-c-positive">
+      293,100,000
+    </span>
+  </span></div><div comp-id="515" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="10" col-id="executedPrice" role="gridcell" style="left: 1448px; width: 88px;">57,300</div><div comp-id="516" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="11" col-id="breakEvenPrice" role="gridcell" style="left: 1360px; width: 88px;">57,415</div><div comp-id="517" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="13" col-id="breakEvenRelativePercentage" role="gridcell" style="left: 1280px; width: 80px;"><span>
+    <span class="sc-percentage u-c-positive">
+      2.1%
+    </span>
+  </span></div><div comp-id="518" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="14" col-id="totalProfit" role="gridcell" style="left: 1200px; width: 80px;"><span>
+    <span class="u-c-positive">
+      6,026,427
+    </span>
+  </span></div><div comp-id="519" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="15" col-id="totalProfitPercentage" role="gridcell" style="left: 1120px; width: 80px;"><span>
+    <span class="sc-percentage u-c-positive">
+      2.1%
+    </span>
+  </span></div><div comp-id="520" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="16" col-id="offsetValue" role="gridcell" style="left: 1040px; width: 80px;"><span>
+    <span class="u-c-positive">
+      17,505,000
+    </span>
+  </span></div><div comp-id="521" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="17" col-id="totalOffsetProfit" role="gridcell" style="left: 960px; width: 80px;"><span>
+    <span class="u-c-negative">
+      (269,568,573)
+    </span>
+  </span></div><div comp-id="522" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="18" col-id="totalOffsetProfitPercentage" role="gridcell" style="left: 880px; width: 80px;"><span>
+    <span class="sc-percentage u-c-negative">
+      (93.9%)
+    </span>
+  </span></div><div comp-id="523" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="20" col-id="blockedAmount" role="gridcell" style="left: 800px; width: 80px;">0</div><div comp-id="524" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="21" col-id="remainingStrategyQuantity" role="gridcell" style="left: 720px; width: 80px;">0</div><div comp-id="525" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="23" col-id="eDate" role="gridcell" style="left: 640px; width: 80px;">1405/09/25</div><div comp-id="526" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="24" col-id="remainCsDateDays" role="gridcell" style="left: 560px; width: 80px;">9</div><div comp-id="527" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="25" col-id="csDate" role="gridcell" style="left: 480px; width: 80px;">1405/09/24</div></div><div comp-id="450" style="transform: translateY(84px); height: 28px;" row-index="3" class="ag-row-odd ag-row-no-focus ag-row ag-row-level-0 ag-row-position-absolute" aria-rowindex="5" aria-label="Press SPACE to select this row." role="row" row-id="IRO9AHRM0G91"><div comp-id="533" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height u-c-buy" aria-colindex="2" col-id="optionSide" role="gridcell" style="left: 2036px; width: 150px;">اختیار خرید</div><div comp-id="534" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="3" col-id="strikePrice" role="gridcell" style="left: 1948px; width: 88px;">68,000</div><div comp-id="535" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="4" col-id="cSize" role="gridcell" style="left: 1884px; width: 64px;">1,000</div><div comp-id="536" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num u-c-buy" aria-colindex="5" col-id="buyCount" role="gridcell" style="left: 1804px; width: 80px;">-</div><div comp-id="537" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="6" col-id="marketLastPrice" role="gridcell" style="left: 1696px; width: 108px;"><span>
+    46,999
+    <span class="sc-percentage u-c-positive">
+      4.09%
+    </span>
+  </span></div><div comp-id="538" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num u-c-sell" aria-colindex="7" col-id="sellCount" role="gridcell" style="left: 1616px; width: 80px;">5</div><div comp-id="539" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="9" col-id="todayValue" role="gridcell" style="left: 1536px; width: 80px;"><span>
+    <span class="u-c-negative">
+      (234,995,000)
+    </span>
+  </span></div><div comp-id="540" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="10" col-id="executedPrice" role="gridcell" style="left: 1448px; width: 88px;">46,000</div><div comp-id="541" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="11" col-id="breakEvenPrice" role="gridcell" style="left: 1360px; width: 88px;">45,909</div><div comp-id="542" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="13" col-id="breakEvenRelativePercentage" role="gridcell" style="left: 1280px; width: 80px;"><span>
+    <span class="sc-percentage u-c-negative">
+      (2.38%)
+    </span>
+  </span></div><div comp-id="543" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="14" col-id="totalProfit" role="gridcell" style="left: 1200px; width: 80px;"><span>
+    <span class="u-c-negative">
+      (5,454,541)
+    </span>
+  </span></div><div comp-id="544" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="15" col-id="totalProfitPercentage" role="gridcell" style="left: 1120px; width: 80px;"><span>
+    <span class="sc-percentage u-c-negative">
+      (2.32%)
+    </span>
+  </span></div><div comp-id="545" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="16" col-id="offsetValue" role="gridcell" style="left: 1040px; width: 80px;"><span>
+    <span class="u-c-negative">
+      (235,500,000)
+    </span>
+  </span></div><div comp-id="546" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="17" col-id="totalOffsetProfit" role="gridcell" style="left: 960px; width: 80px;"><span>
+    <span class="u-c-negative">
+      (5,959,541)
+    </span>
+  </span></div><div comp-id="547" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="18" col-id="totalOffsetProfitPercentage" role="gridcell" style="left: 880px; width: 80px;"><span>
+    <span class="sc-percentage u-c-negative">
+      (2.53%)
+    </span>
+  </span></div><div comp-id="548" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="20" col-id="blockedAmount" role="gridcell" style="left: 800px; width: 80px;">0</div><div comp-id="549" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="21" col-id="remainingStrategyQuantity" role="gridcell" style="left: 720px; width: 80px;">5</div><div comp-id="550" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="23" col-id="eDate" role="gridcell" style="left: 640px; width: 80px;">1405/09/25</div><div comp-id="551" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="24" col-id="remainCsDateDays" role="gridcell" style="left: 560px; width: 80px;">9</div><div comp-id="552" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="25" col-id="csDate" role="gridcell" style="left: 480px; width: 80px;">1405/09/24</div></div><div comp-id="451" style="transform: translateY(112px); height: 28px;" row-index="4" class="ag-row-even ag-row-no-focus ag-row ag-row-level-0 ag-row-position-absolute" aria-rowindex="6" aria-label="Press SPACE to select this row." role="row" row-id="IRO9SIPA0F71"><div comp-id="558" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height u-c-buy" aria-colindex="2" col-id="optionSide" role="gridcell" style="left: 2036px; width: 150px;">اختیار خرید</div><div comp-id="559" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="3" col-id="strikePrice" role="gridcell" style="left: 1948px; width: 88px;">650</div><div comp-id="560" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="4" col-id="cSize" role="gridcell" style="left: 1884px; width: 64px;">1,000</div><div comp-id="561" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num u-c-buy" aria-colindex="5" col-id="buyCount" role="gridcell" style="left: 1804px; width: 80px;">100</div><div comp-id="562" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="6" col-id="marketLastPrice" role="gridcell" style="left: 1696px; width: 108px;"><span>
+    146
+    <span class="sc-percentage u-c-positive">
+      6.57%
+    </span>
+  </span></div><div comp-id="563" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num u-c-sell" aria-colindex="7" col-id="sellCount" role="gridcell" style="left: 1616px; width: 80px;">-</div><div comp-id="564" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="9" col-id="todayValue" role="gridcell" style="left: 1536px; width: 80px;"><span>
+    <span class="u-c-positive">
+      14,600,000
+    </span>
+  </span></div><div comp-id="565" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="10" col-id="executedPrice" role="gridcell" style="left: 1448px; width: 88px;">160</div><div comp-id="566" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="11" col-id="breakEvenPrice" role="gridcell" style="left: 1360px; width: 88px;">161</div><div comp-id="567" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="13" col-id="breakEvenRelativePercentage" role="gridcell" style="left: 1280px; width: 80px;"><span>
+    <span class="sc-percentage u-c-negative">
+      (8.93%)
+    </span>
+  </span></div><div comp-id="568" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="14" col-id="totalProfit" role="gridcell" style="left: 1200px; width: 80px;"><span>
+    <span class="u-c-negative">
+      (1,432,030)
+    </span>
+  </span></div><div comp-id="569" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="15" col-id="totalProfitPercentage" role="gridcell" style="left: 1120px; width: 80px;"><span>
+    <span class="sc-percentage u-c-negative">
+      (8.93%)
+    </span>
+  </span></div><div comp-id="570" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="16" col-id="offsetValue" role="gridcell" style="left: 1040px; width: 80px;"><span>
+    <span class="u-c-positive">
+      14,600,000
+    </span>
+  </span></div><div comp-id="571" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="17" col-id="totalOffsetProfit" role="gridcell" style="left: 960px; width: 80px;"><span>
+    <span class="u-c-negative">
+      (1,432,030)
+    </span>
+  </span></div><div comp-id="572" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="18" col-id="totalOffsetProfitPercentage" role="gridcell" style="left: 880px; width: 80px;"><span>
+    <span class="sc-percentage u-c-negative">
+      (8.93%)
+    </span>
+  </span></div><div comp-id="573" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="20" col-id="blockedAmount" role="gridcell" style="left: 800px; width: 80px;">0</div><div comp-id="574" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="21" col-id="remainingStrategyQuantity" role="gridcell" style="left: 720px; width: 80px;">0</div><div comp-id="575" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="23" col-id="eDate" role="gridcell" style="left: 640px; width: 80px;">1405/09/25</div><div comp-id="576" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="24" col-id="remainCsDateDays" role="gridcell" style="left: 560px; width: 80px;">9</div><div comp-id="577" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="25" col-id="csDate" role="gridcell" style="left: 480px; width: 80px;">1405/09/24</div></div><div comp-id="452" style="transform: translateY(140px); height: 28px;" row-index="5" class="ag-row-odd ag-row-no-focus ag-row ag-row-level-0 ag-row-position-absolute" aria-rowindex="7" aria-label="Press SPACE to select this row." role="row" row-id="IRO9SIPA0F81"><div comp-id="583" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height u-c-buy" aria-colindex="2" col-id="optionSide" role="gridcell" style="left: 2036px; width: 150px;">اختیار خرید</div><div comp-id="584" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="3" col-id="strikePrice" role="gridcell" style="left: 1948px; width: 88px;">700</div><div comp-id="585" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="4" col-id="cSize" role="gridcell" style="left: 1884px; width: 64px;">1,000</div><div comp-id="586" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num u-c-buy" aria-colindex="5" col-id="buyCount" role="gridcell" style="left: 1804px; width: 80px;">-</div><div comp-id="587" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="6" col-id="marketLastPrice" role="gridcell" style="left: 1696px; width: 108px;"><span>
+    104
+    <span class="sc-percentage u-c-positive">
+      11.83%
+    </span>
+  </span></div><div comp-id="588" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num u-c-sell" aria-colindex="7" col-id="sellCount" role="gridcell" style="left: 1616px; width: 80px;">100</div><div comp-id="589" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="9" col-id="todayValue" role="gridcell" style="left: 1536px; width: 80px;"><span>
+    <span class="u-c-negative">
+      (10,400,000)
+    </span>
+  </span></div><div comp-id="590" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="10" col-id="executedPrice" role="gridcell" style="left: 1448px; width: 88px;">122</div><div comp-id="591" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="11" col-id="breakEvenPrice" role="gridcell" style="left: 1360px; width: 88px;">122</div><div comp-id="592" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="13" col-id="breakEvenRelativePercentage" role="gridcell" style="left: 1280px; width: 80px;"><span>
+    <span class="sc-percentage u-c-positive">
+      14.58%
+    </span>
+  </span></div><div comp-id="593" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="14" col-id="totalProfit" role="gridcell" style="left: 1200px; width: 80px;"><span>
+    <span class="u-c-positive">
+      1,775,620
+    </span>
+  </span></div><div comp-id="594" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="15" col-id="totalProfitPercentage" role="gridcell" style="left: 1120px; width: 80px;"><span>
+    <span class="sc-percentage u-c-positive">
+      17.07%
+    </span>
+  </span></div><div comp-id="595" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="16" col-id="offsetValue" role="gridcell" style="left: 1040px; width: 80px;"><span>
+    <span class="u-c-negative">
+      (10,500,000)
+    </span>
+  </span></div><div comp-id="596" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="17" col-id="totalOffsetProfit" role="gridcell" style="left: 960px; width: 80px;"><span>
+    <span class="u-c-positive">
+      1,675,620
+    </span>
+  </span></div><div comp-id="597" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="18" col-id="totalOffsetProfitPercentage" role="gridcell" style="left: 880px; width: 80px;"><span>
+    <span class="sc-percentage u-c-positive">
+      15.96%
+    </span>
+  </span></div><div comp-id="598" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="20" col-id="blockedAmount" role="gridcell" style="left: 800px; width: 80px;">0</div><div comp-id="599" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="21" col-id="remainingStrategyQuantity" role="gridcell" style="left: 720px; width: 80px;">100</div><div comp-id="600" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="23" col-id="eDate" role="gridcell" style="left: 640px; width: 80px;">1405/09/25</div><div comp-id="601" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="24" col-id="remainCsDateDays" role="gridcell" style="left: 560px; width: 80px;">9</div><div comp-id="602" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="25" col-id="csDate" role="gridcell" style="left: 480px; width: 80px;">1405/09/24</div></div><div comp-id="453" style="transform: translateY(168px); height: 28px;" row-index="6" class="ag-row-even ag-row-no-focus ag-row ag-row-level-0 ag-row-position-absolute" aria-rowindex="8" aria-label="Press SPACE to select this row." role="row" row-id="IROAPZAZ4521"><div comp-id="608" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height u-c-buy" aria-colindex="2" col-id="optionSide" role="gridcell" style="left: 2036px; width: 150px;">اختیار خرید</div><div comp-id="609" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="3" col-id="strikePrice" role="gridcell" style="left: 1948px; width: 88px;">280,000</div><div comp-id="610" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="4" col-id="cSize" role="gridcell" style="left: 1884px; width: 64px;">1,000</div><div comp-id="611" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num u-c-buy" aria-colindex="5" col-id="buyCount" role="gridcell" style="left: 1804px; width: 80px;">1</div><div comp-id="612" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="6" col-id="marketLastPrice" role="gridcell" style="left: 1696px; width: 108px;"><span>
+    52,490
+    <span class="sc-percentage u-c-negative">
+      (8.14%)
+    </span>
+  </span></div><div comp-id="613" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num u-c-sell" aria-colindex="7" col-id="sellCount" role="gridcell" style="left: 1616px; width: 80px;">-</div><div comp-id="614" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="9" col-id="todayValue" role="gridcell" style="left: 1536px; width: 80px;"><span>
+    <span class="u-c-positive">
+      52,490,000
+    </span>
+  </span></div><div comp-id="615" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="10" col-id="executedPrice" role="gridcell" style="left: 1448px; width: 88px;">59,400</div><div comp-id="616" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="11" col-id="breakEvenPrice" role="gridcell" style="left: 1360px; width: 88px;">59,519</div><div comp-id="617" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="13" col-id="breakEvenRelativePercentage" role="gridcell" style="left: 1280px; width: 80px;"><span>
+    <span class="sc-percentage u-c-negative">
+      (11.81%)
+    </span>
+  </span></div><div comp-id="618" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="14" col-id="totalProfit" role="gridcell" style="left: 1200px; width: 80px;"><span>
+    <span class="u-c-negative">
+      (7,028,918)
+    </span>
+  </span></div><div comp-id="619" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="15" col-id="totalProfitPercentage" role="gridcell" style="left: 1120px; width: 80px;"><span>
+    <span class="sc-percentage u-c-negative">
+      (11.81%)
+    </span>
+  </span></div><div comp-id="620" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="16" col-id="offsetValue" role="gridcell" style="left: 1040px; width: 80px;"><span>
+    <span class="u-c-positive">
+      51,788,000
+    </span>
+  </span></div><div comp-id="621" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="17" col-id="totalOffsetProfit" role="gridcell" style="left: 960px; width: 80px;"><span>
+    <span class="u-c-negative">
+      (7,730,918)
+    </span>
+  </span></div><div comp-id="622" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="18" col-id="totalOffsetProfitPercentage" role="gridcell" style="left: 880px; width: 80px;"><span>
+    <span class="sc-percentage u-c-negative">
+      (12.99%)
+    </span>
+  </span></div><div comp-id="623" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="20" col-id="blockedAmount" role="gridcell" style="left: 800px; width: 80px;">0</div><div comp-id="624" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="21" col-id="remainingStrategyQuantity" role="gridcell" style="left: 720px; width: 80px;">0</div><div comp-id="625" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="23" col-id="eDate" role="gridcell" style="left: 640px; width: 80px;">1405/09/29</div><div comp-id="626" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="24" col-id="remainCsDateDays" role="gridcell" style="left: 560px; width: 80px;">13</div><div comp-id="627" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="25" col-id="csDate" role="gridcell" style="left: 480px; width: 80px;">1405/09/28</div></div><div comp-id="454" style="transform: translateY(196px); height: 28px;" row-index="7" class="ag-row-odd ag-row-no-focus ag-row ag-row-level-0 ag-row-position-absolute" aria-rowindex="9" aria-label="Press SPACE to select this row." role="row" row-id="IROAPZAZ4561"><div comp-id="633" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height u-c-buy" aria-colindex="2" col-id="optionSide" role="gridcell" style="left: 2036px; width: 150px;">اختیار خرید</div><div comp-id="634" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="3" col-id="strikePrice" role="gridcell" style="left: 1948px; width: 88px;">320,000</div><div comp-id="635" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="4" col-id="cSize" role="gridcell" style="left: 1884px; width: 64px;">1,000</div><div comp-id="636" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num u-c-buy" aria-colindex="5" col-id="buyCount" role="gridcell" style="left: 1804px; width: 80px;">-</div><div comp-id="637" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="6" col-id="marketLastPrice" role="gridcell" style="left: 1696px; width: 108px;"><span>
+    23,900
+    <span class="sc-percentage u-c-negative">
+      (13.56%)
+    </span>
+  </span></div><div comp-id="638" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num u-c-sell" aria-colindex="7" col-id="sellCount" role="gridcell" style="left: 1616px; width: 80px;">1</div><div comp-id="639" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="9" col-id="todayValue" role="gridcell" style="left: 1536px; width: 80px;"><span>
+    <span class="u-c-negative">
+      (23,900,000)
+    </span>
+  </span></div><div comp-id="640" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="10" col-id="executedPrice" role="gridcell" style="left: 1448px; width: 88px;">28,604</div><div comp-id="641" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="11" col-id="breakEvenPrice" role="gridcell" style="left: 1360px; width: 88px;">28,547</div><div comp-id="642" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="13" col-id="breakEvenRelativePercentage" role="gridcell" style="left: 1280px; width: 80px;"><span>
+    <span class="sc-percentage u-c-positive">
+      16.28%
+    </span>
+  </span></div><div comp-id="643" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="14" col-id="totalProfit" role="gridcell" style="left: 1200px; width: 80px;"><span>
+    <span class="u-c-positive">
+      4,646,849
+    </span>
+  </span></div><div comp-id="644" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="15" col-id="totalProfitPercentage" role="gridcell" style="left: 1120px; width: 80px;"><span>
+    <span class="sc-percentage u-c-positive">
+      19.44%
+    </span>
+  </span></div><div comp-id="645" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="16" col-id="offsetValue" role="gridcell" style="left: 1040px; width: 80px;"><span>
+    <span class="u-c-negative">
+      (23,899,000)
+    </span>
+  </span></div><div comp-id="646" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="17" col-id="totalOffsetProfit" role="gridcell" style="left: 960px; width: 80px;"><span>
+    <span class="u-c-positive">
+      4,647,849
+    </span>
+  </span></div><div comp-id="647" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="18" col-id="totalOffsetProfitPercentage" role="gridcell" style="left: 880px; width: 80px;"><span>
+    <span class="sc-percentage u-c-positive">
+      19.45%
+    </span>
+  </span></div><div comp-id="648" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="20" col-id="blockedAmount" role="gridcell" style="left: 800px; width: 80px;">0</div><div comp-id="649" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="21" col-id="remainingStrategyQuantity" role="gridcell" style="left: 720px; width: 80px;">1</div><div comp-id="650" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="23" col-id="eDate" role="gridcell" style="left: 640px; width: 80px;">1405/09/29</div><div comp-id="651" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="24" col-id="remainCsDateDays" role="gridcell" style="left: 560px; width: 80px;">13</div><div comp-id="652" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="25" col-id="csDate" role="gridcell" style="left: 480px; width: 80px;">1405/09/28</div></div><div comp-id="455" style="transform: translateY(224px); height: 28px;" row-index="8" class="ag-row-even ag-row-no-focus ag-row ag-row-level-0 ag-row-position-absolute" aria-rowindex="10" aria-label="Press SPACE to select this row." role="row" row-id="IROAPZAZ4451"><div comp-id="658" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height u-c-buy" aria-colindex="2" col-id="optionSide" role="gridcell" style="left: 2036px; width: 150px;">اختیار خرید</div><div comp-id="659" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="3" col-id="strikePrice" role="gridcell" style="left: 1948px; width: 88px;">320,000</div><div comp-id="660" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="4" col-id="cSize" role="gridcell" style="left: 1884px; width: 64px;">1,000</div><div comp-id="661" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num u-c-buy" aria-colindex="5" col-id="buyCount" role="gridcell" style="left: 1804px; width: 80px;">-</div><div comp-id="662" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="6" col-id="marketLastPrice" role="gridcell" style="left: 1696px; width: 108px;"><span>
+    45,300
+    <span class="sc-percentage u-c-negative">
+      (5.96%)
+    </span>
+  </span></div><div comp-id="663" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num u-c-sell" aria-colindex="7" col-id="sellCount" role="gridcell" style="left: 1616px; width: 80px;">1</div><div comp-id="664" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="9" col-id="todayValue" role="gridcell" style="left: 1536px; width: 80px;"><span>
+    <span class="u-c-negative">
+      (45,300,000)
+    </span>
+  </span></div><div comp-id="665" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="10" col-id="executedPrice" role="gridcell" style="left: 1448px; width: 88px;">48,001</div><div comp-id="666" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="11" col-id="breakEvenPrice" role="gridcell" style="left: 1360px; width: 88px;">47,906</div><div comp-id="667" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="13" col-id="breakEvenRelativePercentage" role="gridcell" style="left: 1280px; width: 80px;"><span>
+    <span class="sc-percentage u-c-positive">
+      5.44%
+    </span>
+  </span></div><div comp-id="668" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="14" col-id="totalProfit" role="gridcell" style="left: 1200px; width: 80px;"><span>
+    <span class="u-c-positive">
+      2,605,093
+    </span>
+  </span></div><div comp-id="669" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="15" col-id="totalProfitPercentage" role="gridcell" style="left: 1120px; width: 80px;"><span>
+    <span class="sc-percentage u-c-positive">
+      5.75%
+    </span>
+  </span></div><div comp-id="670" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="16" col-id="offsetValue" role="gridcell" style="left: 1040px; width: 80px;"><span>
+    <span class="u-c-negative">
+      (46,996,000)
+    </span>
+  </span></div><div comp-id="671" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="17" col-id="totalOffsetProfit" role="gridcell" style="left: 960px; width: 80px;"><span>
+    <span class="u-c-positive">
+      909,093
+    </span>
+  </span></div><div comp-id="672" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num -is-mono" aria-colindex="18" col-id="totalOffsetProfitPercentage" role="gridcell" style="left: 880px; width: 80px;"><span>
+    <span class="sc-percentage u-c-positive">
+      1.93%
+    </span>
+  </span></div><div comp-id="673" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="20" col-id="blockedAmount" role="gridcell" style="left: 800px; width: 80px;">0</div><div comp-id="674" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="21" col-id="remainingStrategyQuantity" role="gridcell" style="left: 720px; width: 80px;">1</div><div comp-id="675" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="23" col-id="eDate" role="gridcell" style="left: 640px; width: 80px;">1405/10/27</div><div comp-id="676" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="24" col-id="remainCsDateDays" role="gridcell" style="left: 560px; width: 80px;">41</div><div comp-id="677" class="ag-cell-value ag-cell ag-cell-not-inline-editing ag-cell-normal-height -is-num" aria-colindex="25" col-id="csDate" role="gridcell" style="left: 480px; width: 80px;">1405/10/26</div></div></div>
+                </div>
+            </div>
+            <!--AG-ROW-CONTAINER--><div class="ag-pinned-right-cols-container" ref="rightContainer" name="right" role="rowgroup" style="height: 308px; width: 140px; max-width: 140px; min-width: 140px;"><div comp-id="456" style="transform: translateY(0px); height: 28px;" row-index="0" class="ag-row-even ag-row-no-focus ag-row ag-row-level-0 ag-row-position-absolute ag-row-first" aria-rowindex="2" aria-label="Press SPACE to select this row." role="row" row-id="IRO9BSDR6681"><div comp-id="478" class="ag-cell ag-cell-not-inline-editing ag-cell-normal-height ag-cell-first-right-pinned -is-instrument" aria-colindex="1" col-id="instrumentName" role="gridcell" aria-describedby="ag-480-input cell-478" style="left: 0px; width: 140px;"><div class="ag-cell-wrapper" role="presentation"><div class="ag-selection-checkbox" role="presentation">
+                <!--AG-CHECKBOX--><div role="presentation" ref="eCheckbox" class="ag-labeled ag-label-align-right ag-checkbox ag-input-field">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-480-input" aria-label="Press Space to toggle row selection (unchecked)" tabindex="-1">
+                </div>
+            </div>
+            </div><span class="ag-cell-value" role="presentation" id="cell-478"><client-option-positions-instrument-renderer _nghost-ykk-c342="" class="ng-star-inserted"><section _ngcontent-ykk-c342="" class="o-row ng-star-inserted"><c-k-indicator _ngcontent-ykk-c342="" size="small" class="u-ml-1" _nghost-ykk-c125=""><span _ngcontent-ykk-c125="" class="-is-primary-colorType -is-small -is-success c-indicator"></span></c-k-indicator><span _ngcontent-ykk-c342="" contenttype="string" placement="left">ضصاد9043</span></section><div _ngcontent-ykk-c342="" class="o-iconBar ng-star-inserted"><!----><!----></div><!----><!----><!----><!----></client-option-positions-instrument-renderer></span></div></div></div><div comp-id="481" style="transform: translateY(28px); height: 28px;" row-index="1" class="ag-row-odd ag-row-no-focus ag-row ag-row-level-0 ag-row-position-absolute" aria-rowindex="3" aria-label="Press SPACE to select this row." role="row" row-id="IRO9BSDR6701"><div comp-id="503" class="ag-cell ag-cell-not-inline-editing ag-cell-normal-height ag-cell-first-right-pinned -is-instrument" aria-colindex="1" col-id="instrumentName" role="gridcell" aria-describedby="ag-505-input cell-503" style="left: 0px; width: 140px;"><div class="ag-cell-wrapper" role="presentation"><div class="ag-selection-checkbox" role="presentation">
+                <!--AG-CHECKBOX--><div role="presentation" ref="eCheckbox" class="ag-labeled ag-label-align-right ag-checkbox ag-input-field">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-505-input" aria-label="Press Space to toggle row selection (unchecked)" tabindex="-1">
+                </div>
+            </div>
+            </div><span class="ag-cell-value" role="presentation" id="cell-503"><client-option-positions-instrument-renderer _nghost-ykk-c342="" class="ng-star-inserted"><section _ngcontent-ykk-c342="" class="o-row ng-star-inserted"><c-k-indicator _ngcontent-ykk-c342="" size="small" class="u-ml-1" _nghost-ykk-c125=""><span _ngcontent-ykk-c125="" class="-is-primary-colorType -is-small -is-success c-indicator"></span></c-k-indicator><span _ngcontent-ykk-c342="" contenttype="string" placement="left">ضصاد9045</span></section><div _ngcontent-ykk-c342="" class="o-iconBar ng-star-inserted"><!----><!----></div><!----><!----><!----><!----></client-option-positions-instrument-renderer></span></div></div></div><div comp-id="506" style="transform: translateY(56px); height: 28px;" row-index="2" class="ag-row-even ag-row-no-focus ag-row ag-row-level-0 ag-row-position-absolute" aria-rowindex="4" aria-label="Press SPACE to select this row." role="row" row-id="IRO9AHRM0G71"><div comp-id="528" class="ag-cell ag-cell-not-inline-editing ag-cell-normal-height ag-cell-first-right-pinned -is-instrument" aria-colindex="1" col-id="instrumentName" role="gridcell" aria-describedby="ag-530-input cell-528" style="left: 0px; width: 140px;"><div class="ag-cell-wrapper" role="presentation"><div class="ag-selection-checkbox" role="presentation">
+                <!--AG-CHECKBOX--><div role="presentation" ref="eCheckbox" class="ag-labeled ag-label-align-right ag-checkbox ag-input-field">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-530-input" aria-label="Press Space to toggle row selection (unchecked)" tabindex="-1">
+                </div>
+            </div>
+            </div><span class="ag-cell-value" role="presentation" id="cell-528"><client-option-positions-instrument-renderer _nghost-ykk-c342="" class="ng-star-inserted"><section _ngcontent-ykk-c342="" class="o-row ng-star-inserted"><c-k-indicator _ngcontent-ykk-c342="" size="small" class="u-ml-1" _nghost-ykk-c125=""><span _ngcontent-ykk-c125="" class="-is-primary-colorType -is-small -is-success c-indicator"></span></c-k-indicator><span _ngcontent-ykk-c342="" contenttype="string" placement="left">ضهرم9026</span></section><div _ngcontent-ykk-c342="" class="o-iconBar ng-star-inserted"><!----><!----></div><!----><!----><!----><!----></client-option-positions-instrument-renderer></span></div></div></div><div comp-id="531" style="transform: translateY(84px); height: 28px;" row-index="3" class="ag-row-odd ag-row-no-focus ag-row ag-row-level-0 ag-row-position-absolute" aria-rowindex="5" aria-label="Press SPACE to select this row." role="row" row-id="IRO9AHRM0G91"><div comp-id="553" class="ag-cell ag-cell-not-inline-editing ag-cell-normal-height ag-cell-first-right-pinned -is-instrument" aria-colindex="1" col-id="instrumentName" role="gridcell" aria-describedby="ag-555-input cell-553" style="left: 0px; width: 140px;"><div class="ag-cell-wrapper" role="presentation"><div class="ag-selection-checkbox" role="presentation">
+                <!--AG-CHECKBOX--><div role="presentation" ref="eCheckbox" class="ag-labeled ag-label-align-right ag-checkbox ag-input-field">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-555-input" aria-label="Press Space to toggle row selection (unchecked)" tabindex="-1">
+                </div>
+            </div>
+            </div><span class="ag-cell-value" role="presentation" id="cell-553"><client-option-positions-instrument-renderer _nghost-ykk-c342="" class="ng-star-inserted"><section _ngcontent-ykk-c342="" class="o-row ng-star-inserted"><c-k-indicator _ngcontent-ykk-c342="" size="small" class="u-ml-1" _nghost-ykk-c125=""><span _ngcontent-ykk-c125="" class="-is-primary-colorType -is-small -is-success c-indicator"></span></c-k-indicator><span _ngcontent-ykk-c342="" contenttype="string" placement="left">ضهرم9028</span></section><div _ngcontent-ykk-c342="" class="o-iconBar ng-star-inserted"><!----><!----></div><!----><!----><!----><!----></client-option-positions-instrument-renderer></span></div></div></div><div comp-id="556" style="transform: translateY(112px); height: 28px;" row-index="4" class="ag-row-even ag-row-no-focus ag-row ag-row-level-0 ag-row-position-absolute" aria-rowindex="6" aria-label="Press SPACE to select this row." role="row" row-id="IRO9SIPA0F71"><div comp-id="578" class="ag-cell ag-cell-not-inline-editing ag-cell-normal-height ag-cell-first-right-pinned -is-instrument" aria-colindex="1" col-id="instrumentName" role="gridcell" aria-describedby="ag-580-input cell-578" style="left: 0px; width: 140px;"><div class="ag-cell-wrapper" role="presentation"><div class="ag-selection-checkbox" role="presentation">
+                <!--AG-CHECKBOX--><div role="presentation" ref="eCheckbox" class="ag-labeled ag-label-align-right ag-checkbox ag-input-field">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-580-input" aria-label="Press Space to toggle row selection (unchecked)" tabindex="-1">
+                </div>
+            </div>
+            </div><span class="ag-cell-value" role="presentation" id="cell-578"><client-option-positions-instrument-renderer _nghost-ykk-c342="" class="ng-star-inserted"><section _ngcontent-ykk-c342="" class="o-row ng-star-inserted"><c-k-indicator _ngcontent-ykk-c342="" size="small" class="u-ml-1" _nghost-ykk-c125=""><span _ngcontent-ykk-c125="" class="-is-primary-colorType -is-small -is-success c-indicator"></span></c-k-indicator><span _ngcontent-ykk-c342="" contenttype="string" placement="left">ضسپا9025</span></section><div _ngcontent-ykk-c342="" class="o-iconBar ng-star-inserted"><!----><!----></div><!----><!----><!----><!----></client-option-positions-instrument-renderer></span></div></div></div><div comp-id="581" style="transform: translateY(140px); height: 28px;" row-index="5" class="ag-row-odd ag-row-no-focus ag-row ag-row-level-0 ag-row-position-absolute" aria-rowindex="7" aria-label="Press SPACE to select this row." role="row" row-id="IRO9SIPA0F81"><div comp-id="603" class="ag-cell ag-cell-not-inline-editing ag-cell-normal-height ag-cell-first-right-pinned -is-instrument" aria-colindex="1" col-id="instrumentName" role="gridcell" aria-describedby="ag-605-input cell-603" style="left: 0px; width: 140px;"><div class="ag-cell-wrapper" role="presentation"><div class="ag-selection-checkbox" role="presentation">
+                <!--AG-CHECKBOX--><div role="presentation" ref="eCheckbox" class="ag-labeled ag-label-align-right ag-checkbox ag-input-field">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-605-input" aria-label="Press Space to toggle row selection (unchecked)" tabindex="-1">
+                </div>
+            </div>
+            </div><span class="ag-cell-value" role="presentation" id="cell-603"><client-option-positions-instrument-renderer _nghost-ykk-c342="" class="ng-star-inserted"><section _ngcontent-ykk-c342="" class="o-row ng-star-inserted"><c-k-indicator _ngcontent-ykk-c342="" size="small" class="u-ml-1" _nghost-ykk-c125=""><span _ngcontent-ykk-c125="" class="-is-primary-colorType -is-small -is-success c-indicator"></span></c-k-indicator><span _ngcontent-ykk-c342="" contenttype="string" placement="left">ضسپا9026</span></section><div _ngcontent-ykk-c342="" class="o-iconBar ng-star-inserted"><!----><!----></div><!----><!----><!----><!----></client-option-positions-instrument-renderer></span></div></div></div><div comp-id="606" style="transform: translateY(168px); height: 28px;" row-index="6" class="ag-row-even ag-row-no-focus ag-row ag-row-level-0 ag-row-position-absolute" aria-rowindex="8" aria-label="Press SPACE to select this row." role="row" row-id="IROAPZAZ4521"><div comp-id="628" class="ag-cell ag-cell-not-inline-editing ag-cell-normal-height ag-cell-first-right-pinned -is-instrument" aria-colindex="1" col-id="instrumentName" role="gridcell" aria-describedby="ag-630-input cell-628" style="left: 0px; width: 140px;"><div class="ag-cell-wrapper" role="presentation"><div class="ag-selection-checkbox" role="presentation">
+                <!--AG-CHECKBOX--><div role="presentation" ref="eCheckbox" class="ag-labeled ag-label-align-right ag-checkbox ag-input-field">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-630-input" aria-label="Press Space to toggle row selection (unchecked)" tabindex="-1">
+                </div>
+            </div>
+            </div><span class="ag-cell-value" role="presentation" id="cell-628"><client-option-positions-instrument-renderer _nghost-ykk-c342="" class="ng-star-inserted"><section _ngcontent-ykk-c342="" class="o-row ng-star-inserted"><c-k-indicator _ngcontent-ykk-c342="" size="small" class="u-ml-1" _nghost-ykk-c125=""><span _ngcontent-ykk-c125="" class="-is-primary-colorType -is-small -is-success c-indicator"></span></c-k-indicator><span _ngcontent-ykk-c342="" contenttype="string" placement="left">ضفزر909</span></section><div _ngcontent-ykk-c342="" class="o-iconBar ng-star-inserted"><!----><!----></div><!----><!----><!----><!----></client-option-positions-instrument-renderer></span></div></div></div><div comp-id="631" style="transform: translateY(196px); height: 28px;" row-index="7" class="ag-row-odd ag-row-no-focus ag-row ag-row-level-0 ag-row-position-absolute" aria-rowindex="9" aria-label="Press SPACE to select this row." role="row" row-id="IROAPZAZ4561"><div comp-id="653" class="ag-cell ag-cell-not-inline-editing ag-cell-normal-height ag-cell-first-right-pinned -is-instrument" aria-colindex="1" col-id="instrumentName" role="gridcell" aria-describedby="ag-655-input cell-653" style="left: 0px; width: 140px;"><div class="ag-cell-wrapper" role="presentation"><div class="ag-selection-checkbox" role="presentation">
+                <!--AG-CHECKBOX--><div role="presentation" ref="eCheckbox" class="ag-labeled ag-label-align-right ag-checkbox ag-input-field">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-655-input" aria-label="Press Space to toggle row selection (unchecked)" tabindex="-1">
+                </div>
+            </div>
+            </div><span class="ag-cell-value" role="presentation" id="cell-653"><client-option-positions-instrument-renderer _nghost-ykk-c342="" class="ng-star-inserted"><section _ngcontent-ykk-c342="" class="o-row ng-star-inserted"><c-k-indicator _ngcontent-ykk-c342="" size="small" class="u-ml-1" _nghost-ykk-c125=""><span _ngcontent-ykk-c125="" class="-is-primary-colorType -is-small -is-success c-indicator"></span></c-k-indicator><span _ngcontent-ykk-c342="" contenttype="string" placement="left">ضفزر913</span></section><div _ngcontent-ykk-c342="" class="o-iconBar ng-star-inserted"><!----><!----></div><!----><!----><!----><!----></client-option-positions-instrument-renderer></span></div></div></div><div comp-id="656" style="transform: translateY(224px); height: 28px;" row-index="8" class="ag-row-even ag-row-no-focus ag-row ag-row-level-0 ag-row-position-absolute" aria-rowindex="10" aria-label="Press SPACE to select this row." role="row" row-id="IROAPZAZ4451"><div comp-id="678" class="ag-cell ag-cell-not-inline-editing ag-cell-normal-height ag-cell-first-right-pinned -is-instrument" aria-colindex="1" col-id="instrumentName" role="gridcell" aria-describedby="ag-680-input cell-678" style="left: 0px; width: 140px;"><div class="ag-cell-wrapper" role="presentation"><div class="ag-selection-checkbox" role="presentation">
+                <!--AG-CHECKBOX--><div role="presentation" ref="eCheckbox" class="ag-labeled ag-label-align-right ag-checkbox ag-input-field">
+                <div ref="eLabel" class="ag-input-field-label ag-label ag-hidden ag-checkbox-label" role="presentation"></div>
+                <div ref="eWrapper" class="ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper" role="presentation">
+                    <input ref="eInput" class="ag-input-field-input ag-checkbox-input" type="checkbox" id="ag-680-input" aria-label="Press Space to toggle row selection (unchecked)" tabindex="-1">
+                </div>
+            </div>
+            </div><span class="ag-cell-value" role="presentation" id="cell-678"><client-option-positions-instrument-renderer _nghost-ykk-c342="" class="ng-star-inserted"><section _ngcontent-ykk-c342="" class="o-row ng-star-inserted"><c-k-indicator _ngcontent-ykk-c342="" size="small" class="u-ml-1" _nghost-ykk-c125=""><span _ngcontent-ykk-c125="" class="-is-primary-colorType -is-small -is-success c-indicator"></span></c-k-indicator><span _ngcontent-ykk-c342="" contenttype="string" placement="left">ضفزر1020</span></section><div _ngcontent-ykk-c342="" class="o-iconBar ng-star-inserted"><!----><!----></div><!----><!----><!----><!----></client-option-positions-instrument-renderer></span></div></div></div></div>
+            <!--AG-ROW-CONTAINER--><div class="ag-full-width-container" ref="fullWidthContainer" name="fullWidth" role="presentation" style="height: 308px;"></div>
+        </div>
+        <div class="ag-sticky-top" ref="eStickyTop" role="presentation" style="top: 33px; width: calc(100% - 9px);">
+            <!--AG-ROW-CONTAINER--><div class="ag-pinned-left-sticky-top" ref="stickyTopLeftContainer" name="stickyTopLeft" role="presentation" style="width: 96px; max-width: 96px; min-width: 96px;"></div>
+            <!--AG-ROW-CONTAINER--><div class="ag-sticky-top-viewport" ref="stickyTopCenterContainer" role="presentation" name="stickyTopCenter">
+                <div class="ag-sticky-top-container" ref="eContainer" role="presentation" style="width: 2186px; transform: translateX(0px);"></div>
+            </div>
+            <!--AG-ROW-CONTAINER--><div class="ag-pinned-right-sticky-top" ref="stickyTopRightContainer" name="stickyTopRight" role="presentation" style="width: 140px; max-width: 140px; min-width: 140px;"></div>
+            <!--AG-ROW-CONTAINER--><div class="ag-sticky-top-full-width-container" ref="stickyTopFullWidthContainer" name="stickyTopFullWidth" role="presentation"></div>
+        </div>
+        <div class="ag-floating-bottom" ref="eBottom" role="presentation" style="min-height: 0px; height: 0px; display: none; overflow-y: scroll;">
+            <!--AG-ROW-CONTAINER--><div class="ag-pinned-left-floating-bottom" ref="bottomLeftContainer" name="bottomLeft" role="presentation" style="width: 96px; max-width: 96px; min-width: 96px;"></div>
+            <!--AG-ROW-CONTAINER--><div class="ag-floating-bottom-viewport" ref="bottomCenterContainer" role="presentation" name="bottomCenter">
+                <div class="ag-floating-bottom-container" ref="eContainer" role="presentation" style="width: 2186px; transform: translateX(0px);"></div>
+            </div>
+            <!--AG-ROW-CONTAINER--><div class="ag-pinned-right-floating-bottom" ref="bottomRightContainer" name="bottomRight" role="presentation" style="width: 140px; max-width: 140px; min-width: 140px;"></div>
+            <!--AG-ROW-CONTAINER--><div class="ag-floating-bottom-full-width-container" ref="bottomFullWidthContainer" name="bottomFullWidth" role="presentation"></div>
+        </div>
+        <!--AG-FAKE-HORIZONTAL-SCROLL--><div class="ag-body-horizontal-scroll" aria-hidden="true" style="height: 9px; max-height: 9px; min-height: 9px;">
+            <div class="ag-horizontal-left-spacer" ref="eLeftSpacer" style="width: 105px; max-width: 105px; min-width: 105px;"></div>
+            <div class="ag-body-horizontal-scroll-viewport" ref="eViewport" style="height: 9px; max-height: 9px; min-height: 9px;">
+                <div class="ag-body-horizontal-scroll-container" ref="eContainer" style="height: 9px; max-height: 9px; min-height: 9px; width: 2186px;"></div>
+            </div>
+            <div class="ag-horizontal-right-spacer" ref="eRightSpacer" style="width: 140px; max-width: 140px; min-width: 140px;"></div>
+        </div>
+        <!--AG-OVERLAY-WRAPPER--><div class="ag-overlay ag-hidden" aria-hidden="true">
+            <div class="ag-overlay-panel">
+                <div class="ag-overlay-wrapper ag-layout-normal ag-overlay-loading-wrapper" ref="eOverlayWrapper"></div>
+            </div>
+        </div>
+    </div>
+                    
+                <div class="ag-tab-guard ag-tab-guard-bottom" role="presentation" tabindex="0"></div></div>
+                
+                <!--AG-PAGINATION--><div class="ag-paging-panel ag-unselectable ag-hidden" id="ag-349">
+                <span class="ag-paging-row-summary-panel" role="status">
+                    <span id="ag-349-first-row" ref="lbFirstRowOnPage" class="ag-paging-row-summary-panel-number"></span>
+                    <span id="ag-349-to">تا</span>
+                    <span id="ag-349-last-row" ref="lbLastRowOnPage" class="ag-paging-row-summary-panel-number"></span>
+                    <span id="ag-349-of">از</span>
+                    <span id="ag-349-row-count" ref="lbRecordCount" class="ag-paging-row-summary-panel-number"></span>
+                </span>
+                <span class="ag-paging-page-summary-panel" role="presentation">
+                    <div ref="btFirst" class="ag-paging-button" role="button" aria-label="First Page"><span class="ag-icon ag-icon-last" unselectable="on" role="presentation"></span></div>
+                    <div ref="btPrevious" class="ag-paging-button" role="button" aria-label="Previous Page"><span class="ag-icon ag-icon-next" unselectable="on" role="presentation"></span></div>
+                    <span class="ag-paging-description" role="status">
+                        <span id="ag-349-start-page">صفحه</span>
+                        <span id="ag-349-start-page-number" ref="lbCurrent" class="ag-paging-number"></span>
+                        <span id="ag-349-of-page">از</span>
+                        <span id="ag-349-of-page-number" ref="lbTotal" class="ag-paging-number"></span>
+                    </span>
+                    <div ref="btNext" class="ag-paging-button" role="button" aria-label="Next Page"><span class="ag-icon ag-icon-previous" unselectable="on" role="presentation"></span></div>
+                    <div ref="btLast" class="ag-paging-button" role="button" aria-label="Last Page"><span class="ag-icon ag-icon-first" unselectable="on" role="presentation"></span></div>
+                </span>
+            </div>
+                <!--AG-WATERMARK--><div class="ag-watermark ag-hidden">
+                    <div ref="eLicenseTextRef" class="ag-watermark-text"></div>
+               </div>
+            </div>

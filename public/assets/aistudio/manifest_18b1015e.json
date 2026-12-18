@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "TSETAB Strategy Filler",
+  "version": "0.8.1",
+  "icons": {
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_icon": {
+      "128": "icon128.png"
+    },
+    "default_title": "پنجره شناور آپشن‌یار در کارگزاری"
+  },
+  "description": "پر کردن فرم برآورد استراتژی در کارگزاری (خبرگان / TSETAB)، دریافت داده‌های بازار و سابقه روزانه قراردادها با دیتابیس IndexedDB و همگام‌سازی دوطرفه با optionyar.db و optionyar-research.db.",
+  "permissions": ["tabs", "unlimitedStorage", "storage", "notifications", "alarms"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+  },
+  "host_permissions": ["https://khobregan.tsetab.ir/*", "https://members.tsetmc.com/*", "https://cdn.tsetmc.com/*", "http://old.tsetmc.com/*", "https://old.tsetmc.com/*", "https://tapi.bale.ai/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://khobregan.tsetab.ir/*"],
+      "js": ["broker.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["file:///*", "http://localhost/*", "http://127.0.0.1/*"],
+      "js": ["content-bridge.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

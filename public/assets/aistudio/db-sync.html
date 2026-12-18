@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>همگام‌سازی دیتابیس مشترک | اپشن‌یار (optionyar.db)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --border: #e2e8f0;
+    --fg: #0f172a;
+    --muted: #64748b;
+    --accent: #6d28d9;
+    --accent-hover: #5b21b6;
+    --ok: #15803d;
+    --ok-bg: #f0fdf4;
+    --warn: #b45309;
+    --warn-bg: #fffbeb;
+    --err: #b91c1c;
+    --err-bg: #fef2f2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Vazirmatn, Tahoma, "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.7;
+    padding: 24px 16px 48px;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  .head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px;
+  }
+  .head h1 { margin: 0; font-size: 18px; font-weight: 700; }
+  .head p { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); }
+  .badge {
+    font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 8px;
+    border: 1px solid var(--border); background: #f1f5f9; color: var(--fg); font-variant-numeric: tabular-nums;
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px;
+  }
+  .card h2 { margin: 0 0 10px; font-size: 15px; font-weight: 700; }
+  .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px;
+  }
+  .stat {
+    border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: #fbfdff;
+  }
+  .stat .k { font-size: 11.5px; color: var(--muted); }
+  .stat .v { font-size: 17px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .stat .s { font-size: 11px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .filebox {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    border: 1px dashed #cbd5e1; border-radius: 10px; padding: 12px 14px; background: #f8fafc;
+  }
+  .fname { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 600; direction: ltr; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  button {
+    font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    border-radius: 9px; padding: 9px 14px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--fg); transition: background .15s, border-color .15s;
+  }
+  button:hover:not(:disabled) { background: #f1f5f9; border-color: #cbd5e1; }
+  button:disabled { opacity: 0.55; cursor: wait; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+  button.dark { background: #0f172a; border-color: #0f172a; color: #fff; }
+  button.dark:hover:not(:disabled) { background: #1e293b; }
+  .status {
+    border-radius: 10px; padding: 10px 14px; font-size: 13px; border: 1px solid var(--border); background: #f1f5f9;
+  }
+  .status.ok { background: var(--ok-bg); border-color: #bbf7d0; color: var(--ok); }
+  .status.warn { background: var(--warn-bg); border-color: #fde68a; color: var(--warn); }
+  .status.err { background: var(--err-bg); border-color: #fecaca; color: var(--err); }
+  .note { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+  .log {
+    margin-top: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px;
+    background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 12px; max-height: 220px; overflow: auto;
+    direction: ltr; text-align: left; white-space: pre-wrap;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1 id="pageTitle">همگام‌سازی دوطرفه با دیتابیس مشترک <span dir="ltr">optionyar.db</span></h1>
+        <p id="pageSub">این صفحه به‌صورت مستقیم روی IndexedDB افزونه و فایل محلی SQLite کار می‌کند (آفلاین، بدون نیاز به اجرای پایتون).</p>
+      </div>
+      <span class="badge" id="sqlBadge">در حال بارگذاری موتور SQLite…</span>
+    </div>
+
+    <div class="card">
+      <h2>وضعیت دیتابیس مرورگر (IndexedDB افزونه)</h2>
+      <div class="stats">
+        <div class="stat"><div class="k" id="k1Lbl">قراردادهای آپشن</div><div class="v" id="stContracts">—</div><div class="s" id="stCP">—</div></div>
+        <div class="stat"><div class="k" id="k2Lbl">سهم‌های پایه</div><div class="v" id="stUnderlyings">—</div><div class="s" id="stChainAt">—</div></div>
+        <div class="stat"><div class="k" id="k3Lbl">ردیف‌های قیمت روزانه</div><div class="v" id="stDaily">—</div><div class="s" id="stDailyAt">—</div></div>
+        <div class="stat"><div class="k" id="k4Lbl">بایگانی سررسیدشده</div><div class="v" id="stArchived">—</div><div class="s" id="stArchivedAt">بدون سابقه روزانه</div></div>
+        <div class="stat"><div class="k" id="k5Lbl">آخرین غربالگری</div><div class="v" id="stScreen">—</div><div class="s" id="stScreenDate">—</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 id="fileHeading">فایل دیتابیس مشترک (<span dir="ltr">optionyar.db</span>)</h2>
+      <div class="filebox">
+        <div>
+          <div style="font-size:12px;color:var(--muted)">فایل متصل‌شده:</div>
+          <div class="fname" id="fileLabel">هنوز فایلی انتخاب نشده است</div>
+        </div>
+        <div class="btns">
+          <button type="button" id="btnPick">📂 انتخاب فایل optionyar.db</button>
+          <button type="button" id="btnCreate">🆕 ساخت فایل جدید optionyar.db</button>
+          <input type="file" id="fileInput" accept=".db,.sqlite,.sqlite3" hidden>
+        </div>
+      </div>
+      <p class="note" id="fileNote">
+        اگر فایل قبلاً در پروژه پایتون شما ساخته شده، با «انتخاب فایل optionyar.db» آن را معرفی کنید؛ مسیر آن در مرورگر به خاطر سپرده می‌شود و هنگام ذخیره، تمام جدول‌های پایتونی (مثل order_books و trades) بدون حذف حفظ می‌شوند.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>عملیات همگام‌سازی</h2>
+      <div class="btns">
+        <button type="button" class="dark" id="btnPull">⬇ خواندن و ادغام از optionyar.db ➔ مرورگر</button>
+        <button type="button" class="primary" id="btnPush">⬆ ذخیره و همگام‌سازی مرورگر ➔ optionyar.db</button>
+        <button type="button" id="btnCsv">💾 خروجی CSV نتایج غربال</button>
+        <button type="button" id="btnRefresh">🔄 بروزرسانی آمار</button>
+      </div>
+      <div id="expPolicyWrap" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;font-size:12.5px;color:var(--fg)">
+        <label for="selExpPolicy" style="font-weight:600">سیاست سابقه روزانه‌ی قراردادهای سررسیدشده در مرورگر:</label>
+        <select id="selExpPolicy" style="font-family:inherit;font-size:12.5px;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--fg)">
+          <option value="after_push">پس از اولین ذخیره در SQLite حذف شود (پیش‌فرض)</option>
+          <option value="keep">همیشه در مرورگر نگه داشته شود</option>
+          <option value="delete">فوراً پس از بایگانی حذف شود</option>
+        </select>
+      </div>
+      <div id="statusBox" class="status" style="margin-top:12px">آماده برای همگام‌سازی.</div>
+      <div id="logBox" class="log" hidden></div>
+    </div>
+  </div>
+
+  <script src="sql-wasm.js"></script>
+  <script src="idb.js"></script>
+  <script src="db-sync.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "اپشن‌یار — نسخه اصلاح‌شده",
+  "description": "پیش‌نمایش زنده و دریافت فایل HTML اصلاح‌شده تحلیلگر استراتژی‌های اختیار معامله و دفترچه معاملات",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

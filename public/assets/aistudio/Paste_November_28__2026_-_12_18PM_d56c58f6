@@ -1,0 +1,1351 @@
+import csv
+import json
+import math
+import statistics
+import uuid
+from datetime import datetime, timedelta
+
+from .db import connect
+
+
+# ============================================================
+# توابع کمکی عمومی
+# ============================================================
+
+def _int_or_none(v):
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def _to_float(v, default=0.0):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return default
+
+
+def _to_int(v, default=0):
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return default
+
+
+def _clean_expiry(value):
+    text = str(value).strip().replace("/", "-")
+    if len(text) == 8 and text.isdigit():
+        return f"{text[:4]}-{text[4:6]}-{text[6:8]}"
+    return text
+
+
+def _key_norm(value):
+    return "".join(ch.lower() for ch in str(value) if ch.isalnum())
+
+
+def _deep_items(obj):
+    if isinstance(obj, dict):
+        for key, value in obj.items():
+            yield key, value
+            if isinstance(value, (dict, list)):
+                yield from _deep_items(value)
+    elif isinstance(obj, list):
+        for value in obj:
+            if isinstance(value, (dict, list)):
+                yield from _deep_items(value)
+
+
+def _pick(row, aliases):
+    wanted = {_key_norm(x) for x in aliases}
+    for key, value in _deep_items(row):
+        if _key_norm(key) in wanted and value not in (None, ""):
+            return value
+    return None
+
+
+def _daily_rows(con, instrument_id):
+    return [
+        dict(r)
+        for r in con.execute(
+            "SELECT * FROM daily_prices WHERE stock_id=? ORDER BY trade_date",
+            (instrument_id,),
+        ).fetchall()
+    ]
+
+
+# ============================================================
+# وارد کردن قراردادها از CSV
+# ============================================================
+
+def import_contracts(csv_path, db_path="optionyar.db"):
+    con = connect(db_path)
+    count = 0
+    with open(csv_path, newline="", encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            typ = r["option_type"].strip().upper()
+            if typ not in ("C", "CALL"):
+                continue
+            con.execute(
+                """INSERT OR REPLACE INTO contracts
+                (option_id,symbol,underlying,option_type,strike,expiry,multiplier)
+                VALUES(?,?,?,?,?,?,?)""",
+                (
+                    r["option_id"].strip(),
+                    r["symbol"].strip(),
+                    r["underlying"].strip(),
+                    "C",
+                    float(r["strike"]),
+                    r["expiry"].strip(),
+                    float(r["multiplier"]),
+                ),
+            )
+            count += 1
+    con.commit()
+    con.close()
+    return count
+
+
+# ============================================================
+# همگام‌سازی قراردادها از MarketWatch (سازگاری با نسخه قبلی)
+# ============================================================
+
+def sync_option_contracts(client, underlying_ticker="فزر", db_path="optionyar.db"):
+    url, payload, rows = client.option_market()
+    con = connect(db_path)
+    con.execute(
+        "INSERT INTO api_raw(endpoint,payload) VALUES(?,?)",
+        (url, json.dumps(payload, ensure_ascii=False)),
+    )
+    stats = {
+        "market_rows": len(rows),
+        "matched_underlying_rows": 0,
+        "calls_inserted_or_updated": 0,
+        "skipped_rows": 0,
+        "errors": [],
+        "expiries": [],
+        "underlying_id": None,
+    }
+    found_expiries = set()
+
+    for row in rows:
+        base_symbol = _pick(
+            row, ["UnderlyingTicker", "UnderlyingSymbol", "BaseTicker", "UnderlyingName"]
+        )
+        if base_symbol is None or str(base_symbol).strip() != underlying_ticker:
+            continue
+        stats["matched_underlying_rows"] += 1
+
+        option_id = _pick(
+            row,
+            ["CallInstrumentCode", "CallInstrumentId", "CallInsCode", "CallOptionId", "CallId"],
+        )
+        symbol = _pick(row, ["CallTicker", "CallSymbol", "CallInstrumentName"])
+        strike = _pick(row, ["StrikePrice", "Strike", "ExercisePrice"])
+        expiry = _pick(row, ["EndJalaliDate", "MaturityJalaliDate", "ExpiryDate", "EndDate"])
+        multiplier = _pick(row, ["ContractSize", "ContractMultiplier", "Multiplier"])
+        underlying_id = _pick(
+            row,
+            [
+                "UnderlyingInstrumentCode",
+                "UnderlyingInsCode",
+                "UnderlyingInstrumentId",
+                "BaseInstrumentCode",
+            ],
+        )
+
+        missing = [
+            name
+            for name, value in (
+                ("CallInstrumentCode", option_id),
+                ("CallTicker", symbol),
+                ("StrikePrice", strike),
+                ("EndJalaliDate", expiry),
+                ("ContractSize", multiplier),
+                ("UnderlyingInstrumentCode", underlying_id),
+            )
+            if value in (None, "")
+        ]
+        if missing:
+            stats["skipped_rows"] += 1
+            if len(stats["errors"]) < 10:
+                stats["errors"].append(
+                    {
+                        "missing": missing,
+                        "keys": list(row.keys()) if isinstance(row, dict) else type(row).__name__,
+                    }
+                )
+            continue
+        try:
+            clean_exp = _clean_expiry(expiry)
+            con.execute(
+                """INSERT OR REPLACE INTO contracts
+                (option_id,symbol,underlying,option_type,strike,expiry,multiplier,underlying_id)
+                VALUES(?,?,?,?,?,?,?,?)""",
+                (
+                    str(option_id),
+                    str(symbol),
+                    underlying_ticker,
+                    "C",
+                    float(strike),
+                    clean_exp,
+                    float(multiplier),
+                    str(underlying_id),
+                ),
+            )
+            stats["calls_inserted_or_updated"] += 1
+            stats["underlying_id"] = str(underlying_id)
+            found_expiries.add(clean_exp)
+        except (TypeError, ValueError) as exc:
+            stats["skipped_rows"] += 1
+            stats["errors"].append(f"{symbol}: {exc}")
+
+    con.commit()
+    con.close()
+    stats["expiries"] = sorted(found_expiries)
+    return stats
+
+
+def get_underlying_id(underlying, db_path="optionyar.db"):
+    con = connect(db_path)
+    row = con.execute(
+        """SELECT underlying_id FROM contracts
+        WHERE underlying=? AND underlying_id IS NOT NULL AND underlying_id<>''
+        LIMIT 1""",
+        (underlying,),
+    ).fetchone()
+    con.close()
+    return row["underlying_id"] if row else None
+
+
+def get_expiries(underlying, db_path="optionyar.db"):
+    con = connect(db_path)
+    rows = con.execute(
+        """SELECT DISTINCT expiry FROM contracts
+        WHERE underlying=? AND option_type='C'
+        ORDER BY expiry""",
+        (underlying,),
+    ).fetchall()
+    con.close()
+    return [r["expiry"] for r in rows if r["expiry"]]
+
+
+# ============================================================
+# دریافت OHLCV روزانه
+# ============================================================
+
+def ingest_daily(client, stock_id, db_path="optionyar.db"):
+    con = connect(db_path)
+    url, payload, rows = client.daily_stock(stock_id)
+    con.execute(
+        "INSERT INTO api_raw(endpoint,payload) VALUES(?,?)",
+        (url, json.dumps(payload, ensure_ascii=False)),
+    )
+    count = 0
+    for x in rows:
+        d = str(x.get("dEven", ""))
+        try:
+            date = datetime.strptime(d, "%Y%m%d").strftime("%Y-%m-%d")
+        except ValueError:
+            continue
+        con.execute(
+            """INSERT OR REPLACE INTO daily_prices
+            (stock_id,trade_date,open_price,high_price,low_price,close_price,
+             volume,trade_count,trade_value,raw_json)
+            VALUES(?,?,?,?,?,?,?,?,?,?)""",
+            (
+                stock_id,
+                date,
+                _to_float(x.get("pDrCotVal") or x.get("pOpen")),
+                _to_float(x.get("pMax")),
+                _to_float(x.get("pMin")),
+                _to_float(x.get("pClosing")),
+                _to_float(x.get("pMeOfShares") or x.get("qTotTran5J")),
+                _to_int(x.get("zTotTran")),
+                _to_float(x.get("pMeOfValue") or x.get("qTotCap5J")),
+                json.dumps(x, ensure_ascii=False),
+            ),
+        )
+        count += 1
+    con.commit()
+    con.close()
+    return count
+
+
+def fetch_ohlcv_for_all(client, db_path="optionyar.db"):
+    """دریافت OHLCV روزانه برای همهٔ سهم‌های پایه و قراردادهای آپشن.
+
+    برای هر نماد، شمارهٔ ترتیبی و نام آن در کنسول چاپ می‌شود.
+    """
+    con = connect(db_path)
+
+    id_to_symbol = {}
+    for r in con.execute("SELECT option_id AS id, symbol FROM contracts"):
+        id_to_symbol[r["id"]] = r["symbol"]
+    for r in con.execute(
+        """SELECT DISTINCT underlying_id AS id, underlying AS symbol
+        FROM contracts WHERE underlying_id IS NOT NULL"""
+    ):
+        id_to_symbol.setdefault(r["id"], r["symbol"])
+
+    instrument_ids = list(id_to_symbol.keys())
+    con.close()
+
+    total = len(instrument_ids)
+    stats = {"instruments": total, "rows": 0, "errors": []}
+
+    for idx, iid in enumerate(instrument_ids, start=1):
+        symbol = id_to_symbol.get(iid, iid)
+        print(f"[{idx}/{total}] Fetching OHLCV: {symbol} ({iid})", flush=True)
+        try:
+            n = ingest_daily(client, iid, db_path)
+            stats["rows"] += n
+            print(f"[{idx}/{total}] {symbol}: {n} rows", flush=True)
+        except Exception as e:
+            stats["errors"].append(f"{symbol} ({iid}): {e}")
+            print(f"[{idx}/{total}] {symbol}: ERROR {e}", flush=True)
+
+    print(
+        f"OHLCV download finished. Instruments={total}, rows={stats['rows']}, "
+        f"errors={len(stats['errors'])}"
+    )
+    return stats
+
+
+# ============================================================
+# دریافت ریزمعاملات و دفتر سفارش — فقط برای قراردادهای passed=1
+# ============================================================
+
+def _ingest_contract_intraday(client, con, oid, symbol, date_str, stats):
+    """دریافت ریزمعاملات و ارودر بوک برای یک قرارداد در یک روز."""
+    try:
+        url, payload, rows = client.trade_history(oid, date_str)
+        con.execute(
+            "INSERT INTO api_raw(endpoint,payload) VALUES(?,?)",
+            (url, json.dumps(payload, ensure_ascii=False)),
+        )
+        n_tr = 0
+        for x in rows:
+            con.execute(
+                """INSERT OR IGNORE INTO trades
+                (option_id,trade_date,trade_no,time_int,volume,price,raw_json)
+                VALUES(?,?,?,?,?,?,?)""",
+                (
+                    oid,
+                    date_str,
+                    _int_or_none(x.get("nTran")),
+                    _int_or_none(x.get("hEven")),
+                    _int_or_none(x.get("qTitTran")),
+                    float(x.get("pTran") or 0),
+                    json.dumps(x, ensure_ascii=False),
+                ),
+            )
+            stats["trades"] += 1
+            n_tr += 1
+    except Exception as e:
+        n_tr = 0
+        stats["errors"].append(f"{symbol} trades: {e}")
+
+    try:
+        url, payload, rows = client.best_limits(oid, date_str)
+        con.execute(
+            "INSERT INTO api_raw(endpoint,payload) VALUES(?,?)",
+            (url, json.dumps(payload, ensure_ascii=False)),
+        )
+        n_book = 0
+        for x in rows:
+            try:
+                level = int(x.get("number"))
+                time_int = int(x.get("hEven"))
+            except (TypeError, ValueError):
+                continue
+            ref_id = x.get("refID")
+            con.execute(
+                """INSERT OR IGNORE INTO order_books
+                (option_id,trade_date,idn,d_even,time_int,ref_id,level,
+                 bid_price,bid_volume,bid_count,ask_price,ask_volume,ask_count,raw_json)
+                VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                (
+                    oid,
+                    date_str,
+                    _int_or_none(x.get("idn")),
+                    _int_or_none(x.get("dEven")),
+                    time_int,
+                    str(ref_id) if ref_id is not None else None,
+                    level,
+                    float(x.get("pMeDem") or 0),
+                    int(x.get("qTitMeDem") or 0),
+                    int(x.get("zOrdMeDem") or 0),
+                    float(x.get("pMeOf") or 0),
+                    int(x.get("qTitMeOf") or 0),
+                    int(x.get("zOrdMeOf") or 0),
+                    json.dumps(x, ensure_ascii=False),
+                ),
+            )
+            stats["book_rows"] += 1
+            n_book += 1
+    except Exception as e:
+        n_book = 0
+        stats["errors"].append(f"{symbol} book: {e}")
+
+    return n_tr, n_book
+
+
+def ingest_day_for_passed(client, date_str, db_path="optionyar.db"):
+    """دریافت ریزمعاملات و ارودر بوک فقط برای قراردادهایی که passed=1 هستند.
+
+    این تابع به‌جای ingest_day استفاده می‌شود تا تعداد رکوئست‌ها کاهش یابد.
+    """
+    con = connect(db_path)
+    passed = [
+        dict(r)
+        for r in con.execute(
+            """SELECT cs.option_id, cs.symbol
+            FROM contract_screen cs
+            WHERE cs.passed = 1"""
+        ).fetchall()
+    ]
+    total = len(passed)
+    stats = {"contracts": total, "trades": 0, "book_rows": 0, "errors": []}
+
+    for idx, c in enumerate(passed, start=1):
+        oid = c["option_id"]
+        symbol = c["symbol"]
+        print(f"[{idx}/{total}] Ingesting intraday: {symbol} ({oid})", flush=True)
+        n_tr, n_book = _ingest_contract_intraday(client, con, oid, symbol, date_str, stats)
+        print(f"[{idx}/{total}] {symbol}: trades={n_tr}, book_rows={n_book}", flush=True)
+
+    con.commit()
+    con.close()
+    print(
+        f"Intraday ingest finished for {date_str}. "
+        f"contracts={total}, trades={stats['trades']}, book_rows={stats['book_rows']}, "
+        f"errors={len(stats['errors'])}"
+    )
+    return stats
+
+
+def ingest_history_range_for_passed(client, start_date, end_date,
+                                    db_path="optionyar.db"):
+    """دریافت ریزمعاملات و ارودر بوک تاریخی فقط برای قراردادهای passed=1.
+
+    برای هر روز در بازه، ingest_day_for_passed اجرا می‌شود.
+    """
+    start = datetime.strptime(start_date, "%Y-%m-%d")
+    end = datetime.strptime(end_date, "%Y-%m-%d")
+    days = []
+    cur = start
+    while cur <= end:
+        days.append(cur.strftime("%Y-%m-%d"))
+        cur += timedelta(days=1)
+
+    total = len(days)
+    stats = {"days": total, "results": {}, "errors": []}
+    for idx, d in enumerate(days, start=1):
+        print(f"[{idx}/{total}] Ingesting history for {d}", flush=True)
+        try:
+            stats["results"][d] = ingest_day_for_passed(client, d, db_path)
+        except Exception as e:
+            stats["errors"].append(f"{d}: {e}")
+            print(f"[{idx}/{total}] {d}: ERROR {e}", flush=True)
+
+    print(f"History ingest finished. days={total}, errors={len(stats['errors'])}")
+    return stats
+
+
+# ============================================================
+# بک‌تست Bull Call Spread (حفظ نسخه قبلی)
+# ============================================================
+
+def _book_rows(con, option_id, date_str, max_age_seconds=10):
+    rows = con.execute(
+        """SELECT time_int,bid_price,bid_volume,ask_price,ask_volume
+        FROM order_books WHERE option_id=? AND trade_date=? AND level=1
+        ORDER BY time_int,id""",
+        (option_id, date_str),
+    ).fetchall()
+    out = []
+    for r in rows:
+        t = int(r["time_int"])
+        hhmmss = f"{t:06d}"
+        try:
+            sec = int(hhmmss[0:2]) * 3600 + int(hhmmss[2:4]) * 60 + int(hhmmss[4:6])
+        except ValueError:
+            continue
+        out.append(
+            {
+                "sec": sec,
+                "time_int": t,
+                "bid": float(r["bid_price"] or 0),
+                "bid_vol": int(r["bid_volume"] or 0),
+                "ask": float(r["ask_price"] or 0),
+                "ask_vol": int(r["ask_volume"] or 0),
+            }
+        )
+    return out
+
+
+def _latest_at(rows, sec, max_age):
+    chosen = None
+    for r in rows:
+        if r["sec"] <= sec:
+            chosen = r
+        else:
+            break
+    if chosen is None or sec - chosen["sec"] > max_age:
+        return None
+    return chosen
+
+
+def valid_pairs(contracts):
+    pairs = []
+    for long in contracts:
+        for short in contracts:
+            if (
+                long["option_id"] != short["option_id"]
+                and long["underlying"] == short["underlying"]
+                and long["expiry"] == short["expiry"]
+                and long["option_type"] == "C"
+                and short["option_type"] == "C"
+                and long["strike"] < short["strike"]
+                and long["multiplier"] == short["multiplier"]
+            ):
+                pairs.append((long, short))
+    return pairs
+
+
+def run_backtest(
+    underlying,
+    expiry,
+    date_str,
+    settlement_price=None,
+    target_pct=0.60,
+    initial_qty=1,
+    max_quote_age=10,
+    entry_fee_per_spread=0.0,
+    exit_fee_per_spread=0.0,
+    db_path="optionyar.db",
+):
+    con = connect(db_path)
+    contracts = [
+        dict(r)
+        for r in con.execute(
+            "SELECT * FROM contracts WHERE underlying=? AND expiry=? AND option_type='C'",
+            (underlying, expiry),
+        ).fetchall()
+    ]
+    pairs = valid_pairs(contracts)
+    all_positions = []
+    for long, short in pairs:
+        lb = _book_rows(con, long["option_id"], date_str)
+        sb = _book_rows(con, short["option_id"], date_str)
+        if not lb or not sb:
+            continue
+        times = sorted(set([x["sec"] for x in lb] + [x["sec"] for x in sb]))
+        for entry_sec in times:
+            lq = _latest_at(lb, entry_sec, max_quote_age)
+            sq = _latest_at(sb, entry_sec, max_quote_age)
+            if not lq or not sq or lq["ask"] <= 0 or sq["bid"] <= 0:
+                continue
+            debit = lq["ask"] - sq["bid"]
+            width = short["strike"] - long["strike"]
+            max_profit = (width - debit) * long["multiplier"]
+            if max_profit <= 0:
+                continue
+            target = target_pct * max_profit
+            pos_id = str(uuid.uuid4())
+            remaining = int(initial_qty)
+            realized = 0.0
+            con.execute(
+                """INSERT OR IGNORE INTO positions
+                (position_id,underlying,expiry,trade_date,entry_time,long_id,short_id,
+                 long_symbol,short_symbol,long_strike,short_strike,multiplier,entry_debit,
+                 initial_qty,remaining_qty,max_profit,target_profit,entry_cost,fees_entry,status)
+                VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                (
+                    pos_id,
+                    underlying,
+                    expiry,
+                    date_str,
+                    lq["time_int"],
+                    long["option_id"],
+                    short["option_id"],
+                    long["symbol"],
+                    short["symbol"],
+                    long["strike"],
+                    short["strike"],
+                    long["multiplier"],
+                    debit,
+                    initial_qty,
+                    initial_qty,
+                    max_profit,
+                    target,
+                    debit * long["multiplier"] * initial_qty,
+                    entry_fee_per_spread * initial_qty,
+                    "OPEN",
+                ),
+            )
+            for sec in times:
+                if sec <= entry_sec or remaining < 1:
+                    continue
+                lx = _latest_at(lb, sec, max_quote_age)
+                sx = _latest_at(sb, sec, max_quote_age)
+                if not lx or not sx or lx["bid"] <= 0 or sx["ask"] <= 0:
+                    continue
+                executable = min(remaining, lx["bid_vol"], sx["ask_vol"])
+                if executable < 1:
+                    continue
+                exit_value = (lx["bid"] - sx["ask"]) * long["multiplier"]
+                net_per_spread = (
+                    exit_value
+                    - debit * long["multiplier"]
+                    - entry_fee_per_spread
+                    - exit_fee_per_spread
+                )
+                if net_per_spread >= target:
+                    qty = int(executable)
+                    net = net_per_spread * qty
+                    con.execute(
+                        """INSERT INTO exit_events
+                        (position_id,exit_time,quantity,long_bid,short_ask,gross_value,net_profit,fees_exit)
+                        VALUES(?,?,?,?,?,?,?,?)""",
+                        (
+                            pos_id,
+                            lx["time_int"],
+                            qty,
+                            lx["bid"],
+                            sx["ask"],
+                            exit_value * qty,
+                            net,
+                            exit_fee_per_spread * qty,
+                        ),
+                    )
+                    remaining -= qty
+                    realized += net
+            con.execute(
+                "UPDATE positions SET remaining_qty=?,status=? WHERE position_id=?",
+                (remaining, "PARTIALLY_CLOSED" if remaining < initial_qty else "OPEN", pos_id),
+            )
+            if settlement_price is not None:
+                payoff = (
+                    max(settlement_price - long["strike"], 0)
+                    - max(settlement_price - short["strike"], 0)
+                ) * long["multiplier"]
+                remaining_pnl = (payoff - debit * long["multiplier"] - entry_fee_per_spread) * remaining
+                total = realized + remaining_pnl
+                con.execute(
+                    """INSERT OR REPLACE INTO settlements
+                    (position_id,settlement_price,payoff_per_spread,remaining_pnl,total_realized,total_pnl)
+                    VALUES(?,?,?,?,?,?)""",
+                    (pos_id, settlement_price, payoff, remaining_pnl, realized, total),
+                )
+            all_positions.append(pos_id)
+    con.commit()
+    count = len(all_positions)
+    con.close()
+    return {"pairs": len(pairs), "positions": count}
+
+
+def export_report(output_path, db_path="optionyar.db"):
+    con = connect(db_path)
+    rows = con.execute(
+        """
+        SELECT p.*, COALESCE(SUM(e.quantity),0) AS exited_qty,
+               COALESCE(SUM(e.net_profit),0) AS realized_profit,
+               s.settlement_price,s.remaining_pnl,s.total_pnl
+        FROM positions p LEFT JOIN exit_events e ON e.position_id=p.position_id
+        LEFT JOIN settlements s ON s.position_id=p.position_id
+        GROUP BY p.position_id ORDER BY p.trade_date,p.entry_time
+        """
+    ).fetchall()
+    if rows:
+        with open(output_path, "w", newline="", encoding="utf-8-sig") as f:
+            w = csv.DictWriter(f, fieldnames=rows[0].keys())
+            w.writeheader()
+            for r in rows:
+                w.writerow(dict(r))
+    con.close()
+    return len(rows)
+
+
+# ============================================================
+# ۱. ساخت زنجیره از MarketWatch
+# ============================================================
+
+def build_chain_from_market_watch(client, db_path="optionyar.db"):
+    """دریافت زنجیرهٔ کامل آپشن‌ها از MarketWatch و ذخیره در contracts."""
+    url, payload, rows = client.option_market()
+    con = connect(db_path)
+    con.execute(
+        "INSERT INTO api_raw(endpoint,payload) VALUES(?,?)",
+        (url, json.dumps(payload, ensure_ascii=False)),
+    )
+
+    stats = {
+        "rows": len(rows),
+        "calls_inserted": 0,
+        "skipped": 0,
+        "underlyings": set(),
+    }
+
+    print(f"Building option chain from MarketWatch: {len(rows)} raw rows", flush=True)
+
+    for r in rows:
+        call_id = r.get("insCode_C")
+        symbol = r.get("lVal18AFC_C")
+        strike = r.get("strikePrice")
+        expiry = r.get("endDate")
+        multiplier = r.get("contractSize")
+        underlying_id = r.get("uaInsCode")
+        underlying_ticker = r.get("lval30_UA")
+
+        if not all([call_id, symbol, strike, expiry, multiplier, underlying_id, underlying_ticker]):
+            stats["skipped"] += 1
+            continue
+        try:
+            con.execute(
+                """INSERT OR REPLACE INTO contracts
+                (option_id,symbol,underlying,option_type,strike,expiry,multiplier,underlying_id)
+                VALUES(?,?,?,?,?,?,?,?)""",
+                (
+                    str(call_id),
+                    str(symbol),
+                    str(underlying_ticker),
+                    "C",
+                    float(strike),
+                    _clean_expiry(expiry),
+                    float(multiplier),
+                    str(underlying_id),
+                ),
+            )
+            stats["calls_inserted"] += 1
+            stats["underlyings"].add(str(underlying_ticker))
+        except (TypeError, ValueError):
+            stats["skipped"] += 1
+
+    con.commit()
+    con.close()
+    stats["underlyings"] = sorted(stats["underlyings"])
+    print(
+        f"Chain built: inserted={stats['calls_inserted']}, skipped={stats['skipped']}, "
+        f"underlyings={len(stats['underlyings'])}"
+    )
+    return stats
+
+
+# ============================================================
+# ۲. غربال سطح ۲: سهم پایه (بر اساس OHLCV)
+# ============================================================
+
+def screen_underlyings(
+    db_path="optionyar.db",
+    trade_date=None,
+    min_stability=0.3,
+    min_sigma=0.005,
+    max_sigma=0.06,
+    low_percentile=0.10,
+):
+    """غربال سطح ۲: سهم پایه. نتیجه در underlying_screen."""
+    con = connect(db_path)
+    if trade_date is None:
+        trade_date = datetime.now().strftime("%Y-%m-%d")
+
+    underlyings = {}
+    for r in con.execute(
+        """SELECT DISTINCT underlying, underlying_id FROM contracts
+        WHERE underlying_id IS NOT NULL"""
+    ):
+        underlyings[r["underlying"]] = r["underlying_id"]
+
+    stats_all = {}
+    for name, sid in underlyings.items():
+        rows = _daily_rows(con, sid)
+        if len(rows) < 5:
+            continue
+        volumes = [_to_float(r["volume"]) for r in rows]
+        trades = [_to_int(r["trade_count"]) for r in rows]
+        values = [_to_float(r["trade_value"]) for r in rows]
+        closes = [
+            _to_float(r["close_price"]) for r in rows if _to_float(r["close_price"]) > 0
+        ]
+
+        mean_vol = statistics.mean(volumes) if volumes else 0
+        mean_trades = statistics.mean(trades) if trades else 0
+        mean_value = statistics.mean(values) if values else 0
+        active = sum(1 for v in volumes if v > 0)
+        stability = active / len(volumes) if volumes else 0
+        cv = (
+            (statistics.pstdev(volumes) / mean_vol)
+            if mean_vol > 0
+            else float("inf")
+        )
+        if len(closes) >= 2:
+            rets = [
+                (closes[i] - closes[i - 1]) / closes[i - 1]
+                for i in range(1, len(closes))
+                if closes[i - 1] > 0
+            ]
+            sigma = statistics.pstdev(rets) if len(rets) > 1 else 0
+        else:
+            sigma = 0
+
+        stats_all[name] = {
+            "underlying_id": sid,
+            "mean_volume": mean_vol,
+            "mean_trade_count": mean_trades,
+            "mean_trade_value": mean_value,
+            "sigma_daily": sigma,
+            "liquidity_stability": stability,
+            "volume_cv": cv,
+        }
+
+    if not stats_all:
+        con.close()
+        print("No underlying data available for screening.")
+        return {"underlyings": 0, "passed": 0}
+
+    vols = sorted(v["mean_volume"] for v in stats_all.values())
+    vol_threshold = vols[int(len(vols) * low_percentile)] if vols else 0
+
+    passed = 0
+    for name, s in stats_all.items():
+        reasons = []
+        if s["mean_volume"] < vol_threshold:
+            reasons.append("low_volume")
+        if s["liquidity_stability"] < min_stability:
+            reasons.append("unstable")
+        if s["sigma_daily"] < min_sigma:
+            reasons.append("low_sigma")
+        if s["sigma_daily"] > max_sigma:
+            reasons.append("high_sigma")
+        ok = len(reasons) == 0
+        passed += 1 if ok else 0
+        con.execute(
+            """INSERT OR REPLACE INTO underlying_screen
+            (underlying,underlying_id,trade_date,mean_volume,mean_trade_count,
+             mean_trade_value,sigma_daily,liquidity_stability,volume_cv,passed,reason)
+            VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+            (
+                name,
+                s["underlying_id"],
+                trade_date,
+                s["mean_volume"],
+                s["mean_trade_count"],
+                s["mean_trade_value"],
+                s["sigma_daily"],
+                s["liquidity_stability"],
+                s["volume_cv"],
+                1 if ok else 0,
+                ",".join(reasons) if reasons else "",
+            ),
+        )
+    con.commit()
+    con.close()
+    print(
+        f"Underlying screening done. total={len(stats_all)}, passed={passed}, "
+        f"date={trade_date}"
+    )
+    return {"underlyings": len(stats_all), "passed": passed}
+
+
+# ============================================================
+# ۳. غربال اولیه قرارداد (فقط با OHLCV)
+# ============================================================
+
+def screen_contracts_initial(
+    db_path="optionyar.db",
+    trade_date=None,
+    min_volume=100,
+    min_trades=5,
+    min_stability=0.5,
+    min_sigma=0.005,
+    max_cv=1.0,
+):
+    """غربال اولیه: فقط با OHLCV. بدون نیاز به order_books.
+
+    نتیجه در contract_screen با stage='initial'.
+    قراردادهایی که passed=1 می‌شوند، وارد مرحلهٔ دریافت ریزمعاملات می‌شوند.
+    """
+    con = connect(db_path)
+    if trade_date is None:
+        trade_date = datetime.now().strftime("%Y-%m-%d")
+
+    passed_underlyings = {
+        r["underlying"]
+        for r in con.execute(
+            "SELECT underlying FROM underlying_screen WHERE trade_date=? AND passed=1",
+            (trade_date,),
+        ).fetchall()
+    }
+
+    stats = {"contracts": 0, "passed": 0, "skipped_no_underlying": 0}
+    all_contracts = con.execute("SELECT * FROM contracts WHERE option_type='C'").fetchall()
+    total = len(all_contracts)
+
+    for idx, c in enumerate(all_contracts, start=1):
+        if c["underlying"] not in passed_underlyings:
+            stats["skipped_no_underlying"] += 1
+            continue
+
+        oid = c["option_id"]
+        symbol = c["symbol"]
+        if idx % 25 == 0 or idx == total:
+            print(f"[{idx}/{total}] Initial screening: {symbol}", flush=True)
+
+        rows = _daily_rows(con, oid)
+        if len(rows) < 5:
+            stats["contracts"] += 1
+            con.execute(
+                """INSERT OR REPLACE INTO contract_screen
+                (option_id,symbol,underlying,underlying_id,expiry,strike,trade_date,
+                 passed,reason,stage) VALUES(?,?,?,?,?,?,?,?,?,?)""",
+                (
+                    oid, c["symbol"], c["underlying"], c["underlying_id"],
+                    c["expiry"], c["strike"], trade_date,
+                    0, "short_history", "initial",
+                ),
+            )
+            continue
+
+        volumes = [_to_float(r["volume"]) for r in rows]
+        trades = [_to_int(r["trade_count"]) for r in rows]
+        closes = [
+            _to_float(r["close_price"]) for r in rows if _to_float(r["close_price"]) > 0
+        ]
+
+        mean_vol = statistics.mean(volumes) if volumes else 0
+        mean_trades = statistics.mean(trades) if trades else 0
+        active = sum(1 for v in volumes if v > 0)
+        stability = active / len(volumes) if volumes else 0
+        cv = (
+            (statistics.pstdev(volumes) / mean_vol)
+            if mean_vol > 0
+            else float("inf")
+        )
+        if len(closes) >= 2:
+            rets = [
+                (closes[i] - closes[i - 1]) / closes[i - 1]
+                for i in range(1, len(closes))
+                if closes[i - 1] > 0
+            ]
+            sigma = statistics.pstdev(rets) if len(rets) > 1 else 0
+        else:
+            sigma = 0
+
+        try:
+            exp_dt = datetime.strptime(c["expiry"], "%Y-%m-%d")
+            days_to_maturity = max((exp_dt - datetime.now()).days, 0)
+        except ValueError:
+            days_to_maturity = 0
+
+        reasons = []
+        if mean_vol < min_volume:
+            reasons.append("low_volume")
+        if mean_trades < min_trades:
+            reasons.append("low_trades")
+        if stability < min_stability:
+            reasons.append("unstable")
+        if sigma < min_sigma:
+            reasons.append("low_sigma")
+        if cv > max_cv:
+            reasons.append("volatile_volume")
+        ok = len(reasons) == 0
+
+        stats["passed"] += 1 if ok else 0
+        stats["contracts"] += 1
+
+        con.execute(
+            """INSERT OR REPLACE INTO contract_screen
+            (option_id,symbol,underlying,underlying_id,expiry,strike,trade_date,
+             mean_volume,mean_trade_count,liquidity_stability,volume_cv,
+             sigma_price,days_to_maturity,passed,reason,stage)
+            VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+            (
+                oid, c["symbol"], c["underlying"], c["underlying_id"],
+                c["expiry"], c["strike"], trade_date,
+                mean_vol, mean_trades, stability, cv,
+                sigma, days_to_maturity,
+                1 if ok else 0,
+                ",".join(reasons) if reasons else "",
+                "initial",
+            ),
+        )
+
+    con.commit()
+    con.close()
+    print(
+        f"Initial contract screening done. total={stats['contracts']}, "
+        f"passed={stats['passed']}, skipped_no_underlying={stats['skipped_no_underlying']}, "
+        f"date={trade_date}"
+    )
+    return stats
+
+
+# ============================================================
+# ۴. غربال ثانویه قرارداد (با order_books)
+# ============================================================
+
+def screen_contracts_secondary(
+    db_path="optionyar.db",
+    trade_date=None,
+    max_spread_rel=0.05,
+    max_p95_spread=0.10,
+    min_depth=10,
+):
+    """غربال ثانویه: با order_books. فقط برای قراردادهایی که در غربال اولیه passed=1 شدند.
+
+    معیارها: mean_spread_rel، p95_spread_rel، mean_bid_vol، mean_ask_vol.
+    نتیجه در contract_screen با stage='secondary'.
+    """
+    con = connect(db_path)
+    if trade_date is None:
+        trade_date = datetime.now().strftime("%Y-%m-%d")
+
+    initial_passed = [
+        dict(r)
+        for r in con.execute(
+            """SELECT * FROM contract_screen
+            WHERE trade_date=? AND stage='initial' AND passed=1""",
+            (trade_date,),
+        ).fetchall()
+    ]
+
+    stats = {"contracts": len(initial_passed), "passed": 0, "no_book": 0}
+    total = len(initial_passed)
+
+    for idx, c in enumerate(initial_passed, start=1):
+        oid = c["option_id"]
+        symbol = c["symbol"]
+        if idx % 10 == 0 or idx == total:
+            print(f"[{idx}/{total}] Secondary screening: {symbol}", flush=True)
+
+        book_rows = con.execute(
+            """SELECT bid_price, ask_price, bid_volume, ask_volume
+            FROM order_books WHERE option_id=? AND level=1
+              AND bid_price>0 AND ask_price>0""",
+            (oid,),
+        ).fetchall()
+
+        if not book_rows:
+            stats["no_book"] += 1
+            reasons = c["reason"] or ""
+            if "no_order_book" not in reasons:
+                reasons = (reasons + ",no_order_book").strip(",")
+            con.execute(
+                """UPDATE contract_screen
+                SET mean_spread_rel=1.0, p95_spread_rel=1.0,
+                    mean_bid_vol=0, mean_ask_vol=0,
+                    passed=0, reason=?, stage='secondary'
+                WHERE option_id=? AND trade_date=?""",
+                (reasons, oid, trade_date),
+            )
+            continue
+
+        spreads = [
+            (_to_float(r["ask_price"]) - _to_float(r["bid_price"]))
+            / ((_to_float(r["ask_price"]) + _to_float(r["bid_price"])) / 2)
+            for r in book_rows
+        ]
+        mean_spread_rel = statistics.mean(spreads)
+        p95_spread_rel = (
+            sorted(spreads)[int(len(spreads) * 0.95)]
+            if len(spreads) >= 20
+            else max(spreads)
+        )
+        mean_bid_vol = statistics.mean([_to_int(r["bid_volume"]) for r in book_rows])
+        mean_ask_vol = statistics.mean([_to_int(r["ask_volume"]) for r in book_rows])
+
+        reasons = c["reason"].split(",") if c["reason"] else []
+        reasons = [r for r in reasons if r]
+        if mean_spread_rel > max_spread_rel:
+            reasons.append("wide_spread")
+        if p95_spread_rel > max_p95_spread:
+            reasons.append("wide_p95_spread")
+        if mean_bid_vol < min_depth:
+            reasons.append("thin_bid")
+        if mean_ask_vol < min_depth:
+            reasons.append("thin_ask")
+        ok = len(reasons) == 0
+
+        stats["passed"] += 1 if ok else 0
+
+        con.execute(
+            """UPDATE contract_screen
+            SET mean_spread_rel=?, p95_spread_rel=?,
+                mean_bid_vol=?, mean_ask_vol=?,
+                passed=?, reason=?, stage='secondary'
+            WHERE option_id=? AND trade_date=?""",
+            (
+                mean_spread_rel, p95_spread_rel,
+                mean_bid_vol, mean_ask_vol,
+                1 if ok else 0,
+                ",".join(reasons) if reasons else "",
+                oid, trade_date,
+            ),
+        )
+
+    con.commit()
+    con.close()
+    print(
+        f"Secondary contract screening done. total={stats['contracts']}, "
+        f"passed={stats['passed']}, no_book={stats['no_book']}, date={trade_date}"
+    )
+    return stats
+
+
+# ============================================================
+# ۵. محاسبهٔ IV و گریک‌ها (بلک-شولز)
+# ============================================================
+
+def _norm_cdf(x):
+    return 0.5 * (1.0 + math.erf(x / math.sqrt(2.0)))
+
+
+def _norm_pdf(x):
+    return math.exp(-0.5 * x * x) / math.sqrt(2.0 * math.pi)
+
+
+def _bs_greeks(S, K, T, r, sigma):
+    if T <= 0 or sigma <= 0 or S <= 0 or K <= 0:
+        return None
+    d1 = (math.log(S / K) + (r + 0.5 * sigma * sigma) * T) / (sigma * math.sqrt(T))
+    d2 = d1 - sigma * math.sqrt(T)
+    price = S * _norm_cdf(d1) - K * math.exp(-r * T) * _norm_cdf(d2)
+    delta = _norm_cdf(d1)
+    gamma = _norm_pdf(d1) / (S * sigma * math.sqrt(T))
+    theta = (
+        -S * _norm_pdf(d1) * sigma / (2 * math.sqrt(T))
+        - r * K * math.exp(-r * T) * _norm_cdf(d2)
+    )
+    vega = S * _norm_pdf(d1) * math.sqrt(T)
+    return {"price": price, "delta": delta, "gamma": gamma, "theta": theta, "vega": vega}
+
+
+def _implied_vol(market_price, S, K, T, r=0.0, tol=1e-4, max_iter=100):
+    if market_price <= 0 or S <= 0 or K <= 0 or T <= 0:
+        return None
+    lo, hi = 1e-4, 5.0
+    for _ in range(max_iter):
+        mid = 0.5 * (lo + hi)
+        g = _bs_greeks(S, K, T, r, mid)
+        if g is None:
+            return None
+        diff = g["price"] - market_price
+        if abs(diff) < tol:
+            return mid
+        if diff > 0:
+            hi = mid
+        else:
+            lo = mid
+    return 0.5 * (lo + hi)
+
+
+def compute_metrics_for_passed(db_path="optionyar.db", trade_date=None, risk_free=0.0):
+    """محاسبهٔ IV و گریک‌ها برای قراردادهای passed=1. نتیجه در contract_metrics.
+
+    از Mid تاریخی (آخرین اسنپ‌شات order_books) استفاده می‌شود، نه مظنه لحظه‌ای.
+    """
+    con = connect(db_path)
+    if trade_date is None:
+        trade_date = datetime.now().strftime("%Y-%m-%d")
+
+    passed = [
+        dict(r)
+        for r in con.execute(
+            """SELECT cs.*, c.multiplier FROM contract_screen cs
+            JOIN contracts c ON c.option_id=cs.option_id
+            WHERE cs.trade_date=? AND cs.passed=1""",
+            (trade_date,),
+        ).fetchall()
+    ]
+
+    stats = {"contracts": len(passed), "computed": 0, "skipped": 0}
+    total = len(passed)
+
+    for idx, c in enumerate(passed, start=1):
+        oid = c["option_id"]
+        symbol = c["symbol"]
+        if idx % 10 == 0 or idx == total:
+            print(f"[{idx}/{total}] Computing IV/greeks for {symbol}", flush=True)
+
+        urow = con.execute(
+            """SELECT close_price FROM daily_prices WHERE stock_id=?
+            ORDER BY trade_date DESC LIMIT 1""",
+            (c["underlying_id"],),
+        ).fetchone()
+        if not urow or not urow["close_price"]:
+            stats["skipped"] += 1
+            continue
+
+        S = _to_float(urow["close_price"])
+        K = _to_float(c["strike"])
+        try:
+            exp_dt = datetime.strptime(c["expiry"], "%Y-%m-%d")
+            T = max((exp_dt - datetime.now()).days / 365.0, 1e-4)
+        except ValueError:
+            stats["skipped"] += 1
+            continue
+
+        mid_row = con.execute(
+            """SELECT (bid_price + ask_price) / 2.0 AS mid
+            FROM order_books
+            WHERE option_id=? AND level=1 AND bid_price>0 AND ask_price>0
+            ORDER BY trade_date DESC, time_int DESC, id DESC LIMIT 1""",
+            (oid,),
+        ).fetchone()
+        if not mid_row or mid_row["mid"] <= 0:
+            stats["skipped"] += 1
+            continue
+        mid = mid_row["mid"]
+
+        iv = _implied_vol(mid, S, K, T, risk_free)
+        if iv is None:
+            stats["skipped"] += 1
+            continue
+
+        g = _bs_greeks(S, K, T, risk_free, iv)
+        if g is None:
+            stats["skipped"] += 1
+            continue
+
+        con.execute(
+            """INSERT OR REPLACE INTO contract_metrics
+            (option_id,trade_date,iv,delta,gamma,theta,vega,moneyness)
+            VALUES(?,?,?,?,?,?,?,?)""",
+            (oid, trade_date, iv, g["delta"], g["gamma"], g["theta"], g["vega"], S / K),
+        )
+        stats["computed"] += 1
+
+    con.commit()
+    con.close()
+    print(
+        f"Metrics computed. contracts={stats['contracts']}, computed={stats['computed']}, "
+        f"skipped={stats['skipped']}, date={trade_date}"
+    )
+    return stats
+
+
+# ============================================================
+# ۶. خط لولهٔ کامل اسکرینینگ
+# ============================================================
+
+def run_screening_pipeline(
+    client,
+    db_path="optionyar.db",
+    trade_date=None,
+    initial_thresholds=None,
+    secondary_thresholds=None,
+    history_range=None,
+):
+    """اجرای کل جریان:
+    1. زنجیره
+    2. OHLCV
+    3. غربال سهم پایه
+    4. غربال اولیه قرارداد (فقط OHLCV)
+    5. (اختیاری) دریافت ریزمعاملات برای passed=1
+    6. غربال ثانویه (با order_books)
+    7. محاسبهٔ IV و گریک
+    """
+    initial_thresholds = initial_thresholds or {}
+    secondary_thresholds = secondary_thresholds or {}
+    summary = {"date": trade_date or datetime.now().strftime("%Y-%m-%d")}
+
+    summary["chain"] = build_chain_from_market_watch(client, db_path)
+    summary["ohlcv"] = fetch_ohlcv_for_all(client, db_path)
+
+    summary["underlyings"] = screen_underlyings(
+        db_path,
+        trade_date,
+        **{
+            k: v
+            for k, v in initial_thresholds.items()
+            if k in ("min_stability", "min_sigma", "max_sigma", "low_percentile")
+        },
+    )
+    summary["contracts_initial"] = screen_contracts_initial(
+        db_path,
+        trade_date,
+        **{
+            k: v
+            for k, v in initial_thresholds.items()
+            if k in ("min_volume", "min_trades", "min_stability", "min_sigma", "max_cv")
+        },
+    )
+
+    if history_range:
+        start, end = history_range
+        summary["history"] = ingest_history_range_for_passed(
+            client, start, end, db_path
+        )
+
+    summary["contracts_secondary"] = screen_contracts_secondary(
+        db_path,
+        trade_date,
+        **{
+            k: v
+            for k, v in secondary_thresholds.items()
+            if k in ("max_spread_rel", "max_p95_spread", "min_depth")
+        },
+    )
+    summary["metrics"] = compute_metrics_for_passed(db_path, trade_date)
+    return summary
+
+
+# ============================================================
+# ۷. خروجی CSV از نتایج غربال
+# ============================================================
+
+def export_screen_csv(output_path, trade_date=None, db_path="optionyar.db"):
+    """Export underlying_screen و contract_screen به یک فایل CSV واحد.
+
+    اگر trade_date داده نشود، آخرین تاریخ موجود در contract_screen استفاده می‌شود.
+    ستون level نشان می‌دهد هر ردیف مربوط به سهم پایه است یا قرارداد.
+    """
+    con = connect(db_path)
+
+    if trade_date is None:
+        row = con.execute("SELECT MAX(trade_date) AS d FROM contract_screen").fetchone()
+        trade_date = row["d"] if row and row["d"] else None
+
+    if trade_date is None:
+        con.close()
+        print("No screening data available for export.")
+        return 0
+
+    underlying_rows = [
+        dict(r)
+        for r in con.execute(
+            "SELECT * FROM underlying_screen WHERE trade_date=?", (trade_date,)
+        ).fetchall()
+    ]
+    contract_rows = [
+        dict(r)
+        for r in con.execute(
+            "SELECT * FROM contract_screen WHERE trade_date=?", (trade_date,)
+        ).fetchall()
+    ]
+    con.close()
+
+    fieldnames = ["level", "trade_date"]
+    for r in underlying_rows:
+        for k in r.keys():
+            if k not in fieldnames:
+                fieldnames.append(k)
+    for r in contract_rows:
+        for k in r.keys():
+            if k not in fieldnames:
+                fieldnames.append(k)
+
+    count = 0
+    with open(output_path, "w", newline="", encoding="utf-8-sig") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        for r in underlying_rows:
+            writer.writerow({"level": "underlying", **r})
+            count += 1
+        for r in contract_rows:
+            writer.writerow({"level": "contract", **r})
+            count += 1
+
+    print(f"Exported {count} rows to {output_path} for date {trade_date}")
+    return count

@@ -1,0 +1,3692 @@
+{
+ "app": "strategy-pnl",
+ "kind": "journal",
+ "version": "13.4.0",
+ "saved": 1796152038262,
+ "positions": [
+  {
+   "id": "pmwhfhctcbe7n",
+   "name": "بول كال ضفزر811+813 مورخ 1405.07.29",
+   "at": 1792562520000,
+   "upd": 1794729830354,
+   "status": "closed",
+   "legs": [
+    {
+     "on": true,
+     "sym": "ضفزر811",
+     "type": "C",
+     "side": 1,
+     "prem": 95500,
+     "qty": 1,
+     "K": 270000,
+     "days": 0,
+     "end": 20261115,
+     "lp": {
+      "l": 30179,
+      "c": 28081,
+      "b": 29810,
+      "a": 30179,
+      "at": 1794729724764
+     },
+     "at": 1792562520000,
+     "exits": [
+      {
+       "id": "xmwhg7wysjhaf",
+       "qty": 1,
+       "px": 51200,
+       "at": 1793687040000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.3712,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": true
+      }
+     ],
+     "rtEst": true,
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     }
+    },
+    {
+     "on": true,
+     "sym": "ضفزر813",
+     "type": "C",
+     "side": -1,
+     "prem": 79000,
+     "qty": 1,
+     "K": 290000,
+     "days": 0,
+     "end": 20261115,
+     "lp": {
+      "l": 10379,
+      "c": 7526,
+      "b": 10061,
+      "a": 10377,
+      "at": 1794729724764
+     },
+     "at": 1792562520000,
+     "exits": [
+      {
+       "id": "xmwhg65poqsft",
+       "qty": 1,
+       "px": 33950,
+       "at": 1793686860000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.3712,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": true
+      }
+     ],
+     "rtEst": true,
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     }
+    },
+    {
+     "on": true,
+     "sym": "ضفزر811",
+     "type": "C",
+     "side": 1,
+     "prem": 94000,
+     "qty": 1,
+     "K": 270000,
+     "days": 0,
+     "end": 20261115,
+     "at": 1792566180000,
+     "exits": [
+      {
+       "id": "xmwhjqployrsa",
+       "qty": 1,
+       "px": 30180,
+       "at": 1794729720000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.3712,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": true
+      }
+     ],
+     "lp": {
+      "l": 30179,
+      "c": 28081,
+      "b": 29810,
+      "a": 30179,
+      "at": 1794729724764
+     },
+     "rtEst": true,
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     }
+    },
+    {
+     "on": true,
+     "sym": "ضفزر813",
+     "type": "C",
+     "side": -1,
+     "prem": 78000,
+     "qty": 1,
+     "K": 290000,
+     "days": 0,
+     "end": 20261115,
+     "at": 1792566180000,
+     "exits": [
+      {
+       "id": "xmwhg6qgcfldc",
+       "qty": 1,
+       "px": 39500,
+       "at": 1794118980000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.3712,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": true
+      }
+     ],
+     "lp": {
+      "l": 10379,
+      "c": 7526,
+      "b": 10061,
+      "a": 10377,
+      "at": 1794729724764
+     },
+     "rtEst": true,
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     }
+    }
+   ],
+   "size": 1000,
+   "stockName": "فزر",
+   "stockCode": "8175784894140974",
+   "ref": "299400",
+   "target": "4000000",
+   "note": "",
+   "closedAt": 1794729720000
+  },
+  {
+   "id": "pmwkacp7eoe5n",
+   "name": "بول كال ضهرم8030",
+   "at": 1794290520000,
+   "upd": 1794895847379,
+   "status": "closed",
+   "legs": [
+    {
+     "on": true,
+     "sym": "ضهرم8030",
+     "type": "C",
+     "side": 1,
+     "prem": 37690,
+     "qty": 1,
+     "K": 56000,
+     "days": 1,
+     "end": 20261118,
+     "lp": {
+      "l": 36350,
+      "c": 36006,
+      "b": 36301,
+      "a": 36500,
+      "at": 1794895842472
+     },
+     "at": 1794290520000,
+     "exits": [
+      {
+       "id": "xmwkamtr7hes9",
+       "qty": 1,
+       "px": 36320,
+       "at": 1794895800000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.3712,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضهرم8032",
+     "type": "C",
+     "side": -1,
+     "prem": 26500,
+     "qty": 1,
+     "K": 68000,
+     "days": 1,
+     "end": 20261118,
+     "lp": {
+      "l": 24449,
+      "c": 23190,
+      "b": 24449,
+      "a": 24748,
+      "at": 1794895842472
+     },
+     "at": 1794290520000,
+     "exits": [
+      {
+       "id": "xmwkan4abqkaw",
+       "qty": 1,
+       "px": 24350,
+       "at": 1794895740000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.3712,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    }
+   ],
+   "size": 1000,
+   "stockName": "اهرم",
+   "stockCode": "17914401175772326",
+   "ref": "93175",
+   "target": "800000",
+   "note": "",
+   "closedAt": 1794895800000
+  },
+  {
+   "id": "pmwkb5mg6ixjp",
+   "name": "بول كال ضهرم8032 مورخ 1405.08.26",
+   "at": 1794896580000,
+   "upd": 1796028962783,
+   "status": "closed",
+   "legs": [
+    {
+     "on": true,
+     "sym": "ضهرم8032",
+     "type": "C",
+     "side": 1,
+     "prem": 24898,
+     "qty": 1,
+     "K": 68000,
+     "days": 1,
+     "end": 20261118,
+     "lp": {
+      "l": 22090,
+      "c": 23037,
+      "b": 21579,
+      "a": 22110,
+      "at": 1794908475990
+     },
+     "at": 1794896580000,
+     "exits": [
+      {
+       "id": "xmx319619u66u",
+       "qty": 1,
+       "px": 88556,
+       "at": 1795014000000,
+       "kind": "def",
+       "rt": {
+        "stBuyFee": 0.2245,
+        "stSellFee": 0.23,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضهرم8035",
+     "type": "C",
+     "side": -1,
+     "prem": 4520,
+     "qty": 1,
+     "K": 90000,
+     "days": 1,
+     "end": 20261118,
+     "lp": {
+      "l": 1730,
+      "c": 3038,
+      "b": 1708,
+      "a": 1730,
+      "at": 1794908475990
+     },
+     "at": 1794896580000,
+     "exits": [
+      {
+       "id": "xmx319bgtutzq",
+       "qty": 1,
+       "px": 0,
+       "at": 1795014000000,
+       "kind": "lapse",
+       "rt": {
+        "stBuyFee": 0.2245,
+        "stSellFee": 0.23,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    }
+   ],
+   "size": 1000,
+   "stockName": "اهرم",
+   "stockCode": "17914401175772326",
+   "ref": "94870",
+   "target": "1000000",
+   "note": "",
+   "closedAt": 1795014000000
+  },
+  {
+   "id": "pmwkbihbany06",
+   "name": "بول كال ضهرم8034 مورخ 1405.08.26",
+   "at": 1794897240000,
+   "upd": 1794983259645,
+   "status": "closed",
+   "legs": [
+    {
+     "on": true,
+     "sym": "ضهرم8034",
+     "type": "C",
+     "side": 1,
+     "prem": 12613,
+     "qty": 1,
+     "K": 80000,
+     "days": 1,
+     "end": 20261118,
+     "lp": {
+      "l": 9830,
+      "c": 9463,
+      "b": 9774,
+      "a": 9830,
+      "at": 1794983258508
+     },
+     "at": 1794897240000,
+     "exits": [
+      {
+       "id": "xmwlqor991mka",
+       "qty": 1,
+       "px": 9748,
+       "at": 1794983220000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.2245,
+        "stSellFee": 0.23,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضهرم8035",
+     "type": "C",
+     "side": -1,
+     "prem": 4300,
+     "qty": 1,
+     "K": 90000,
+     "days": 1,
+     "end": 20261118,
+     "lp": {
+      "l": 1015,
+      "c": 1016,
+      "b": 1000,
+      "a": 1010,
+      "at": 1794983258508
+     },
+     "at": 1794897240000,
+     "exits": [
+      {
+       "id": "xmwlqkacxda4f",
+       "qty": 1,
+       "px": 1103,
+       "at": 1794982980000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.2245,
+        "stSellFee": 0.23,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    }
+   ],
+   "size": 1000,
+   "stockName": "اهرم",
+   "stockCode": "17914401175772326",
+   "ref": "94418",
+   "target": "1100000",
+   "note": "",
+   "closedAt": 1794983220000
+  },
+  {
+   "id": "pmwsuo6s8t7ta",
+   "name": "بول کال اسپرد خرید ضملي9042+فروش ضملي9043 مورخ 1405.09.02",
+   "at": 1795413000000,
+   "upd": 1795422083013,
+   "status": "closed",
+   "legs": [
+    {
+     "on": true,
+     "sym": "ضملي9042",
+     "type": "C",
+     "side": 1,
+     "prem": 3499,
+     "qty": 10,
+     "K": 22000,
+     "days": 2,
+     "end": 20261125,
+     "lp": {
+      "l": 3555,
+      "c": 3438,
+      "b": 3306,
+      "a": 3555,
+      "at": 1795422082713
+     },
+     "at": 1795413000000,
+     "exits": [
+      {
+       "id": "xmwszy9j9k432",
+       "qty": 10,
+       "px": 3580,
+       "at": 1795422000000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.3712,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضملي9043",
+     "type": "C",
+     "side": -1,
+     "prem": 1695,
+     "qty": 5,
+     "K": 24000,
+     "days": 2,
+     "end": 20261125,
+     "lp": {
+      "l": 1600,
+      "c": 1675,
+      "b": 1605,
+      "a": 1649,
+      "at": 1795422082713
+     },
+     "at": 1795413060000,
+     "exits": [
+      {
+       "id": "xmwszxrg5admj",
+       "qty": 5,
+       "px": 1622,
+       "at": 1795421940000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.3712,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضملي9043",
+     "type": "C",
+     "side": -1,
+     "prem": 1710,
+     "qty": 5,
+     "K": 24000,
+     "days": 2,
+     "end": 20261125,
+     "at": 1795413180000,
+     "exits": [
+      {
+       "id": "xmwszxz5os7nq",
+       "qty": 5,
+       "px": 1622,
+       "at": 1795422000000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.3712,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "lp": {
+      "l": 1600,
+      "c": 1675,
+      "b": 1605,
+      "a": 1649,
+      "at": 1795422082713
+     },
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    }
+   ],
+   "size": 1000,
+   "stockName": "فملي",
+   "stockCode": "35425587644337450",
+   "ref": "25470",
+   "target": "1000000",
+   "note": "",
+   "closedAt": 1795422000000
+  },
+  {
+   "id": "pmwsv16am62xq",
+   "name": "بول کال اسپرد خرید ضذوب9034+فروش ضذوب9036 مورخ 1405.09.02",
+   "at": 1795413720000,
+   "upd": 1795938069570,
+   "status": "closed",
+   "legs": [
+    {
+     "on": true,
+     "sym": "ضذوب9034",
+     "type": "C",
+     "side": 1,
+     "prem": 187,
+     "qty": 50,
+     "K": 450,
+     "days": 16,
+     "end": 20261209,
+     "lp": {
+      "l": 209,
+      "c": 213,
+      "b": 208,
+      "a": 210,
+      "at": 1795938068710
+     },
+     "at": 1795413720000,
+     "exits": [
+      {
+       "id": "xmx1j5nb6lxfa",
+       "qty": 50,
+       "px": 209,
+       "at": 1795938060000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.3712,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضذوب9036",
+     "type": "C",
+     "side": -1,
+     "prem": 98,
+     "qty": 50,
+     "K": 550,
+     "days": 16,
+     "end": 20261209,
+     "lp": {
+      "l": 116,
+      "c": 119,
+      "b": 114,
+      "a": 116,
+      "at": 1795938068710
+     },
+     "at": 1795413720000,
+     "exits": [
+      {
+       "id": "xmx1j5gu2pc15",
+       "qty": 50,
+       "px": 115,
+       "at": 1795938000000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.3712,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    }
+   ],
+   "size": 1000,
+   "stockName": "ذوب",
+   "stockCode": "71483646978964608",
+   "ref": "640",
+   "target": "370000",
+   "note": "",
+   "closedAt": 1795938060000
+  },
+  {
+   "id": "pmwlw64laa80q",
+   "name": "کاوردکال اهرم+ضهرم1039",
+   "at": 1794991500000,
+   "upd": 1795970221563,
+   "status": "closed",
+   "legs": [
+    {
+     "on": true,
+     "sym": "اهرم",
+     "type": "S",
+     "side": 1,
+     "prem": 87507,
+     "qty": 1000,
+     "K": null,
+     "days": null,
+     "end": null,
+     "lp": {
+      "l": 105688,
+      "c": 106918,
+      "b": 0,
+      "a": 0,
+      "at": 1795932818056
+     },
+     "at": 1794991500000,
+     "exits": [
+      {
+       "id": "xmx1g13nm0172",
+       "qty": 1000,
+       "px": 105480,
+       "at": 1795932780000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.2245,
+        "stSellFee": 0.23,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.2245,
+      "stSellFee": 0.23,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضهرم1039",
+     "type": "C",
+     "side": -1,
+     "prem": 21112,
+     "qty": 1,
+     "K": 80000,
+     "days": 63,
+     "end": 20270120,
+     "lp": {
+      "l": 32500,
+      "c": 33690,
+      "b": 32501,
+      "a": 33100,
+      "at": 1795932818056
+     },
+     "at": 1794992100000,
+     "exits": [
+      {
+       "id": "xmx1g0mgqi3xw",
+       "qty": 1,
+       "px": 33294,
+       "at": 1795932780000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.2245,
+        "stSellFee": 0.23,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.2245,
+      "stSellFee": 0.23,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    }
+   ],
+   "size": 1000,
+   "stockName": "اهرم",
+   "stockCode": "17914401175772326",
+   "ref": "87316",
+   "target": "10000000",
+   "note": "",
+   "closedAt": 1795932780000
+  },
+  {
+   "id": "pmwlw7hn0yyac",
+   "name": "کانورژن فزر1016+1017 مورخ 1405.08.26",
+   "at": 1794991500000,
+   "upd": 1796065453431,
+   "status": "closed",
+   "legs": [
+    {
+     "on": true,
+     "sym": "فزر",
+     "type": "S",
+     "side": 1,
+     "prem": 304700,
+     "qty": 1000,
+     "K": null,
+     "days": null,
+     "end": null,
+     "lp": {
+      "l": 329000,
+      "c": 339400,
+      "b": 0,
+      "a": 0,
+      "at": 1796025781192
+     },
+     "at": 1794991500000,
+     "exits": [
+      {
+       "id": "xmx2zdpug23a4",
+       "qty": 1000,
+       "px": 329100,
+       "at": 1796025720000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.36325,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.3632,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "طفزر1016",
+     "type": "P",
+     "side": 1,
+     "prem": 5000,
+     "qty": 1,
+     "K": 280000,
+     "days": 60,
+     "end": 20270117,
+     "lp": {
+      "l": 6900,
+      "c": 8316,
+      "b": 6900,
+      "a": 8000,
+      "at": 1796025781192
+     },
+     "at": 1794992100000,
+     "exits": [
+      {
+       "id": "xmx2zbxp5fztu",
+       "qty": 1,
+       "px": 6809,
+       "at": 1796025660000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.36325,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.3632,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضفزر1017",
+     "type": "C",
+     "side": -1,
+     "prem": 52522,
+     "qty": 1,
+     "K": 290000,
+     "days": 60,
+     "end": 20270117,
+     "lp": {
+      "l": 63500,
+      "c": 67652,
+      "b": 60129,
+      "a": 63500,
+      "at": 1796025781192
+     },
+     "at": 1794991800000,
+     "exits": [
+      {
+       "id": "xmx2zdj1c2gdt",
+       "qty": 1,
+       "px": 63500,
+       "at": 1796025720000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.36325,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.3632,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    }
+   ],
+   "size": 1000,
+   "stockName": "فزر",
+   "stockCode": "8175784894140974",
+   "ref": "304700",
+   "target": "28000000",
+   "note": "",
+   "closedAt": 1796025720000
+  },
+  {
+   "id": "pmwtj9d1beogo",
+   "name": "بول کال اسپرد ضملی9042+9043 مورخ 1405.09.02",
+   "at": 1795412760000,
+   "upd": 1795503668632,
+   "status": "closed",
+   "legs": [
+    {
+     "on": true,
+     "sym": "ضملي9042",
+     "type": "C",
+     "side": 1,
+     "prem": 3499,
+     "qty": 10,
+     "K": 22000,
+     "days": 2,
+     "end": 20261125,
+     "lp": {
+      "l": 3700,
+      "c": 3460,
+      "b": 3565,
+      "a": 3750,
+      "at": 1795454337242
+     },
+     "at": 1795412760000,
+     "exits": [
+      {
+       "id": "xmwtjhy4iscl6",
+       "qty": 10,
+       "px": 3580,
+       "at": 1795421940000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.3712,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضملي9043",
+     "type": "C",
+     "side": -1,
+     "prem": 1695,
+     "qty": 5,
+     "K": 24000,
+     "days": 2,
+     "end": 20261125,
+     "lp": {
+      "l": 1700,
+      "c": 1668,
+      "b": 1668,
+      "a": 1713,
+      "at": 1795454337242
+     },
+     "at": 1795413000000,
+     "exits": [
+      {
+       "id": "xmwtjanim77qx",
+       "qty": 5,
+       "px": 1622,
+       "at": 1795421940000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.3712,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضملي9043",
+     "type": "C",
+     "side": -1,
+     "prem": 1710,
+     "qty": 5,
+     "K": 24000,
+     "days": 2,
+     "end": 20261125,
+     "lp": {
+      "l": 1700,
+      "c": 1668,
+      "b": 1668,
+      "a": 1713,
+      "at": 1795454337242
+     },
+     "at": 1795413060000,
+     "exits": [
+      {
+       "id": "xmwtjaa1i2yo1",
+       "qty": 5,
+       "px": 1622,
+       "at": 1795421940000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.3712,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    }
+   ],
+   "size": 1000,
+   "stockName": "فملي",
+   "stockCode": "35425587644337450",
+   "ref": "25540",
+   "target": "1500000",
+   "note": "",
+   "closedAt": 1795421940000
+  },
+  {
+   "id": "pmwuakgmf2ehu",
+   "name": "بول کال اسپرد خرید ضهرم9028+فروش ضهرم9030 مورخ 1405.09.03",
+   "at": 1795500300000,
+   "upd": 1795845483064,
+   "status": "closed",
+   "legs": [
+    {
+     "on": true,
+     "sym": "ضهرم9028",
+     "type": "C",
+     "side": 1,
+     "prem": 27820,
+     "qty": 1,
+     "K": 68000,
+     "days": 22,
+     "end": 20261216,
+     "lp": {
+      "l": 38050,
+      "c": 37169,
+      "b": 37906,
+      "a": 37925,
+      "at": 1795845481272
+     },
+     "at": 1795500300000,
+     "exits": [
+      {
+       "id": "xmx00173sx2wr",
+       "qty": 1,
+       "px": 37900,
+       "at": 1795845420000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.2245,
+        "stSellFee": 0.23,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.2245,
+      "stSellFee": 0.23,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضهرم9030",
+     "type": "C",
+     "side": -1,
+     "prem": 18005,
+     "qty": 1,
+     "K": 80000,
+     "days": 22,
+     "end": 20261216,
+     "lp": {
+      "l": 26810,
+      "c": 26029,
+      "b": 26810,
+      "a": 26870,
+      "at": 1795845481272
+     },
+     "at": 1795500300000,
+     "exits": [
+      {
+       "id": "xmx000zywojd3",
+       "qty": 1,
+       "px": 26850,
+       "at": 1795845420000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.2245,
+        "stSellFee": 0.23,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.2245,
+      "stSellFee": 0.23,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضهرم9028",
+     "type": "C",
+     "side": 1,
+     "prem": 28999,
+     "qty": 1,
+     "K": 68000,
+     "days": 22,
+     "end": 20261216,
+     "at": 1795500480000,
+     "exits": [
+      {
+       "id": "xmwzzqa6c2r1l",
+       "qty": 1,
+       "px": 37361,
+       "at": 1795844940000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.2245,
+        "stSellFee": 0.23,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "lp": {
+      "l": 38050,
+      "c": 37169,
+      "b": 37906,
+      "a": 37925,
+      "at": 1795845481272
+     },
+     "rt": {
+      "stBuyFee": 0.2245,
+      "stSellFee": 0.23,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضهرم9030",
+     "type": "C",
+     "side": -1,
+     "prem": 19100,
+     "qty": 1,
+     "K": 80000,
+     "days": 22,
+     "end": 20261216,
+     "at": 1795500480000,
+     "exits": [
+      {
+       "id": "xmwzzqkizxj93",
+       "qty": 1,
+       "px": 26350,
+       "at": 1795844940000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.2245,
+        "stSellFee": 0.23,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "lp": {
+      "l": 26810,
+      "c": 26029,
+      "b": 26810,
+      "a": 26870,
+      "at": 1795845481272
+     },
+     "rt": {
+      "stBuyFee": 0.2245,
+      "stSellFee": 0.23,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    }
+   ],
+   "size": 1000,
+   "stockName": "اهرم",
+   "stockCode": "17914401175772326",
+   "ref": "94800",
+   "target": "3000000",
+   "note": "",
+   "closedAt": 1795845420000
+  },
+  {
+   "id": "pmwub3smor2hy",
+   "name": "بول کال اسپرد خرید ضهرم9029+فروش ضهرم9030 مورخ 1405.09.03",
+   "at": 1795501260000,
+   "upd": 1795844673614,
+   "status": "closed",
+   "legs": [
+    {
+     "on": true,
+     "sym": "ضهرم9029",
+     "type": "C",
+     "side": 1,
+     "prem": 23800,
+     "qty": 1,
+     "K": 74000,
+     "days": 22,
+     "end": 20261216,
+     "lp": {
+      "l": 31786,
+      "c": 30041,
+      "b": 31651,
+      "a": 31786,
+      "at": 1795844671274
+     },
+     "at": 1795501260000,
+     "exits": [
+      {
+       "id": "xmwzzjuj2aylx",
+       "qty": 1,
+       "px": 31610,
+       "at": 1795844640000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.2245,
+        "stSellFee": 0.23,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.2245,
+      "stSellFee": 0.23,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضهرم9030",
+     "type": "C",
+     "side": -1,
+     "prem": 19148,
+     "qty": 1,
+     "K": 80000,
+     "days": 22,
+     "end": 20261216,
+     "lp": {
+      "l": 26095,
+      "c": 25395,
+      "b": 26100,
+      "a": 26129,
+      "at": 1795844671274
+     },
+     "at": 1795501260000,
+     "exits": [
+      {
+       "id": "xmwzzjkx22wun",
+       "qty": 1,
+       "px": 26200,
+       "at": 1795844580000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.2245,
+        "stSellFee": 0.23,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.2245,
+      "stSellFee": 0.23,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    }
+   ],
+   "size": 1000,
+   "stockName": "اهرم",
+   "stockCode": "17914401175772326",
+   "ref": "95302",
+   "target": "800000",
+   "note": "",
+   "closedAt": 1795844640000
+  },
+  {
+   "id": "pmwvvyiunocw7",
+   "name": "بول کال اسپرد خرید ضبان9001+فروش ضبان9002 مورخ 1405.09.04",
+   "at": 1795596720000,
+   "upd": 1795970035047,
+   "status": "closed",
+   "legs": [
+    {
+     "on": true,
+     "sym": "ضبان9001",
+     "type": "C",
+     "side": 1,
+     "prem": 11400,
+     "qty": 1,
+     "K": 18000,
+     "days": 7,
+     "end": 20261202,
+     "lp": {
+      "l": 12800,
+      "c": 11941,
+      "b": 12800,
+      "a": 13330,
+      "at": 1795940215707
+     },
+     "at": 1795596720000,
+     "exits": [
+      {
+       "id": "xmx1kfo01iqvm",
+       "qty": 1,
+       "px": 12800,
+       "at": 1795940160000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.3712,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضبان9002",
+     "type": "C",
+     "side": -1,
+     "prem": 9600,
+     "qty": 1,
+     "K": 20000,
+     "days": 7,
+     "end": 20261202,
+     "lp": {
+      "l": 10890,
+      "c": 10657,
+      "b": 10810,
+      "a": 10900,
+      "at": 1795940215707
+     },
+     "at": 1795596720000,
+     "exits": [
+      {
+       "id": "xmx1kfhtdqq6g",
+       "qty": 1,
+       "px": 10890,
+       "at": 1795940160000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.3712,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    }
+   ],
+   "size": 1000,
+   "stockName": "تابان",
+   "stockCode": "30714151942396396",
+   "ref": "29440",
+   "target": "600000",
+   "note": "",
+   "closedAt": 1795940160000
+  },
+  {
+   "id": "pmx04567haglz",
+   "name": "بول کال اسپرد خرید ضجار9015+فروش ضجار9016 مورخ 1405.09.07",
+   "at": 1795852380000,
+   "upd": 1796022513925,
+   "status": "closed",
+   "legs": [
+    {
+     "on": true,
+     "sym": "ضجار9015",
+     "type": "C",
+     "side": 1,
+     "prem": 266,
+     "qty": 50,
+     "K": 750,
+     "days": 11,
+     "end": 20261209,
+     "lp": {
+      "l": 325,
+      "c": 325,
+      "b": 325,
+      "a": 354,
+      "at": 1796022513043
+     },
+     "at": 1795852380000,
+     "exits": [
+      {
+       "id": "xmx2xfkzp995u",
+       "qty": 50,
+       "px": 325,
+       "at": 1796021580000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.3712,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضجار9016",
+     "type": "C",
+     "side": -1,
+     "prem": 226,
+     "qty": 50,
+     "K": 800,
+     "days": 11,
+     "end": 20261209,
+     "lp": {
+      "l": 284,
+      "c": 271,
+      "b": 282,
+      "a": 284,
+      "at": 1796022513043
+     },
+     "at": 1795852380000,
+     "exits": [
+      {
+       "id": "xmx2xf3n98obp",
+       "qty": 2,
+       "px": 280,
+       "at": 1796021640000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.3712,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      },
+      {
+       "id": "xmx2xfbj94zvf",
+       "qty": 48,
+       "px": 284,
+       "at": 1796022360000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.3712,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    }
+   ],
+   "size": 1000,
+   "stockName": "وتجارت",
+   "stockCode": "63917421733088077",
+   "ref": "996",
+   "target": "236000",
+   "note": "",
+   "closedAt": 1796022360000
+  },
+  {
+   "id": "pmx1ewfn96kj5",
+   "name": "بول کال اسپرد خرید ضسپا9021+فروش ضسپا9023 مورخ 1405.09.08",
+   "at": 1795930860000,
+   "upd": 1795938944693,
+   "status": "closed",
+   "legs": [
+    {
+     "on": true,
+     "sym": "ضسپا9021",
+     "type": "C",
+     "side": 1,
+     "prem": 252,
+     "qty": 10,
+     "K": 450,
+     "days": 17,
+     "end": 20261216,
+     "lp": {
+      "l": 238,
+      "c": 249,
+      "b": 238,
+      "a": 249,
+      "at": 1795938943687
+     },
+     "at": 1795930860000,
+     "exits": [
+      {
+       "id": "xmx1joek5rlc7",
+       "qty": 10,
+       "px": 238,
+       "at": 1795938900000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.3712,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضسپا9023",
+     "type": "C",
+     "side": -1,
+     "prem": 162,
+     "qty": 10,
+     "K": 550,
+     "days": 17,
+     "end": 20261216,
+     "lp": {
+      "l": 152,
+      "c": 153,
+      "b": 150,
+      "a": 152,
+      "at": 1795938943687
+     },
+     "at": 1795930860000,
+     "exits": [
+      {
+       "id": "xmx1joa19d5nk",
+       "qty": 10,
+       "px": 152,
+       "at": 1795938900000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.3712,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    }
+   ],
+   "size": 1000,
+   "stockName": "خساپا",
+   "stockCode": "44891482026867833",
+   "ref": "700",
+   "target": "50000",
+   "note": "",
+   "closedAt": 1795938900000
+  },
+  {
+   "id": "pmwtjl48peu3g",
+   "name": "بول کال ضذوب9034+9036 مورخ 1405.09.02",
+   "at": 1795413780000,
+   "upd": 1796026292916,
+   "status": "closed",
+   "legs": [
+    {
+     "on": true,
+     "sym": "ضذوب9034",
+     "type": "C",
+     "side": 1,
+     "prem": 187,
+     "qty": 50,
+     "K": 450,
+     "days": 16,
+     "end": 20261209,
+     "lp": {
+      "l": 215,
+      "c": 219,
+      "b": 213,
+      "a": 215,
+      "at": 1796026291844
+     },
+     "at": 1795413780000,
+     "exits": [
+      {
+       "id": "xmx2zokvo6cuq",
+       "qty": 50,
+       "px": 209,
+       "at": 1795937940000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.3712,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضذوب9036",
+     "type": "C",
+     "side": -1,
+     "prem": 98,
+     "qty": 50,
+     "K": 550,
+     "days": 16,
+     "end": 20261209,
+     "lp": {
+      "l": 115,
+      "c": 122,
+      "b": 114,
+      "a": 117,
+      "at": 1796026291844
+     },
+     "at": 1795413780000,
+     "exits": [
+      {
+       "id": "xmx2zo85795oi",
+       "qty": 50,
+       "px": 115,
+       "at": 1795937940000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.3712,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    }
+   ],
+   "size": 1000,
+   "stockName": "ذوب",
+   "stockCode": "71483646978964608",
+   "ref": "638",
+   "target": "500000",
+   "note": "",
+   "closedAt": 1795937940000
+  },
+  {
+   "id": "pmx22f3iicbun",
+   "name": "سهم وتجارت 1405/08/25",
+   "at": 1794810900000,
+   "upd": 1795970545864,
+   "status": "closed",
+   "legs": [
+    {
+     "on": true,
+     "sym": "",
+     "type": "S",
+     "side": 1,
+     "prem": 971,
+     "qty": 10000,
+     "K": null,
+     "days": null,
+     "end": null,
+     "at": 1794810900000,
+     "exits": [
+      {
+       "id": "xmx22gb8ivey5",
+       "qty": 10000,
+       "px": 1024,
+       "at": 1795936860000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.3712,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    }
+   ],
+   "size": 1000,
+   "stockName": "وتجارت",
+   "stockCode": "63917421733088077",
+   "ref": "5100",
+   "target": "500000",
+   "note": "",
+   "closedAt": 1795936860000
+  },
+  {
+   "id": "pmwkaws0lyaff",
+   "name": "كولار وبملت 1405.08.17",
+   "at": 1794118620000,
+   "upd": 1794896810283,
+   "status": "open",
+   "legs": [
+    {
+     "on": true,
+     "sym": "وبملت",
+     "type": "S",
+     "side": 1,
+     "prem": 1440,
+     "qty": 4000,
+     "K": null,
+     "days": null,
+     "end": null,
+     "lp": {
+      "l": 1731,
+      "c": 1728,
+      "b": 0,
+      "a": 0,
+      "at": 1796147547173
+     },
+     "at": 1794118620000,
+     "exits": [],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "طملت1020",
+     "type": "P",
+     "side": 1,
+     "prem": 52,
+     "qty": 4,
+     "K": 1400,
+     "days": 57,
+     "end": 20270113,
+     "lp": {
+      "l": 14,
+      "c": 14,
+      "b": 7,
+      "a": 14,
+      "at": 1796147547173
+     },
+     "at": 1794118620000,
+     "exits": [],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضملت1021",
+     "type": "C",
+     "side": -1,
+     "prem": 130,
+     "qty": 4,
+     "K": 1500,
+     "days": 57,
+     "end": 20270113,
+     "lp": {
+      "l": 317,
+      "c": 316,
+      "b": 314,
+      "a": 318,
+      "at": 1796147547173
+     },
+     "at": 1794118620000,
+     "exits": [],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    }
+   ],
+   "size": 1000,
+   "stockName": "وبملت",
+   "stockCode": "778253364357513",
+   "ref": "1528",
+   "target": "500000",
+   "note": "",
+   "dmax": {
+    "day": "2026-12-01",
+    "pnl": 211871.67999999993,
+    "at": 1796113532817
+   }
+  },
+  {
+   "id": "pmwt014cq9p3e",
+   "name": "کولار خرید شپنا+فروش ضشنا1116+خرید طشنا1116 مورخ 1405.09.02",
+   "at": 1795422180000,
+   "upd": 1795422216266,
+   "status": "open",
+   "legs": [
+    {
+     "on": true,
+     "sym": "شپنا",
+     "type": "S",
+     "side": 1,
+     "prem": 12880,
+     "qty": 1000,
+     "K": null,
+     "days": null,
+     "end": null,
+     "lp": {
+      "l": 13170,
+      "c": 13230,
+      "b": 0,
+      "a": 0,
+      "at": 1796147547173
+     },
+     "at": 1795422180000,
+     "exits": [],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "طشنا1116",
+     "type": "P",
+     "side": 1,
+     "prem": 820,
+     "qty": 1,
+     "K": 12000,
+     "days": 79,
+     "end": 20270210,
+     "lp": {
+      "l": 960,
+      "c": 960,
+      "b": 22,
+      "a": 0,
+      "at": 1796147547173
+     },
+     "at": 1795422180000,
+     "exits": [],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضشنا1116",
+     "type": "C",
+     "side": -1,
+     "prem": 2800,
+     "qty": 1,
+     "K": 12000,
+     "days": 79,
+     "end": 20270210,
+     "lp": {
+      "l": 3000,
+      "c": 3000,
+      "b": 2710,
+      "a": 4000,
+      "at": 1796147547173
+     },
+     "at": 1795422180000,
+     "exits": [],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    }
+   ],
+   "size": 1000,
+   "stockName": "شپنا",
+   "stockCode": "7745894403636165",
+   "ref": "12880",
+   "target": "900000",
+   "note": "",
+   "dmax": {
+    "day": "2026-12-01",
+    "pnl": -1008184.56,
+    "at": 1796111738076
+   }
+  },
+  {
+   "id": "pmwvuj1vbh61i",
+   "name": "بول کال اسپرد خرید ضمخا9020+فروش ضمخا9022 مورخ 1405.09.04",
+   "at": 1795594320000,
+   "upd": 1795594373687,
+   "status": "open",
+   "legs": [
+    {
+     "on": true,
+     "sym": "ضمخا9020",
+     "type": "C",
+     "side": 1,
+     "prem": 579,
+     "qty": 10,
+     "K": 900,
+     "days": 14,
+     "end": 20261209,
+     "lp": {
+      "l": 660,
+      "c": 654,
+      "b": 660,
+      "a": 665,
+      "at": 1796147547173
+     },
+     "at": 1795594320000,
+     "exits": [],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضمخا9022",
+     "type": "C",
+     "side": -1,
+     "prem": 379,
+     "qty": 10,
+     "K": 1100,
+     "days": 14,
+     "end": 20261209,
+     "lp": {
+      "l": 467,
+      "c": 459,
+      "b": 441,
+      "a": 467,
+      "at": 1796147547173
+     },
+     "at": 1795594320000,
+     "exits": [],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    }
+   ],
+   "size": 1000,
+   "stockName": "اخابر",
+   "stockCode": "22811176775480091",
+   "ref": "1446",
+   "target": "100000",
+   "note": "",
+   "dmax": {
+    "day": "2026-12-01",
+    "pnl": -20780,
+    "at": 1796107052854
+   }
+  },
+  {
+   "id": "pmx2ximbw94le",
+   "name": "کاورد کال خرید اهرم+فروش ضهرم9031 مورخ 1405.09.09",
+   "at": 1796022600000,
+   "upd": 1796022934449,
+   "status": "open",
+   "legs": [
+    {
+     "on": true,
+     "sym": "اهرم",
+     "type": "S",
+     "side": 1,
+     "prem": 107020,
+     "qty": 1000,
+     "K": null,
+     "days": null,
+     "end": null,
+     "lp": {
+      "l": 105182,
+      "c": 105888,
+      "b": 0,
+      "a": 0,
+      "at": 1796147547173
+     },
+     "at": 1796022600000,
+     "exits": [],
+     "rt": {
+      "stBuyFee": 0.2245,
+      "stSellFee": 0.23,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضهرم9031",
+     "type": "C",
+     "side": -1,
+     "prem": 19977,
+     "qty": 1,
+     "K": 90000,
+     "days": 16,
+     "end": 20261216,
+     "lp": {
+      "l": 18500,
+      "c": 18433,
+      "b": 18499,
+      "a": 18500,
+      "at": 1796147547173
+     },
+     "at": 1796022600000,
+     "exits": [],
+     "rt": {
+      "stBuyFee": 0.2245,
+      "stSellFee": 0.23,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    }
+   ],
+   "size": 1000,
+   "stockName": "اهرم",
+   "stockCode": "17914401175772326",
+   "ref": "106940",
+   "target": "2129495",
+   "note": "",
+   "dmax": {
+    "day": "2026-12-01",
+    "pnl": 1496536.8,
+    "at": 1796106352461
+   }
+  },
+  {
+   "id": "pmx2zzig76eew",
+   "name": "بول کال اسپرد خرید ضهرم9024+فروش ضهرم9028 مورخ 1405.09.09",
+   "at": 1796026740000,
+   "upd": 1796027780128,
+   "status": "open",
+   "legs": [
+    {
+     "on": true,
+     "sym": "ضهرم9024",
+     "type": "C",
+     "side": 1,
+     "prem": 58400,
+     "qty": 2,
+     "K": 46000,
+     "days": 16,
+     "end": 20261216,
+     "lp": {
+      "l": 60224,
+      "c": 59518,
+      "b": 59999,
+      "a": 61400,
+      "at": 1796147547173
+     },
+     "at": 1796026740000,
+     "exits": [],
+     "rt": {
+      "stBuyFee": 0.2245,
+      "stSellFee": 0.23,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضهرم9028",
+     "type": "C",
+     "side": -1,
+     "prem": 37790,
+     "qty": 2,
+     "K": 68000,
+     "days": 16,
+     "end": 20261216,
+     "lp": {
+      "l": 38699,
+      "c": 38305,
+      "b": 38699,
+      "a": 38700,
+      "at": 1796147547173
+     },
+     "at": 1796026740000,
+     "exits": [],
+     "rt": {
+      "stBuyFee": 0.2245,
+      "stSellFee": 0.23,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضهرم9024",
+     "type": "C",
+     "side": 1,
+     "prem": 58400,
+     "qty": 8,
+     "K": 46000,
+     "days": 16,
+     "end": 20261216,
+     "at": 1796027340000,
+     "exits": [],
+     "lp": {
+      "l": 60224,
+      "c": 59518,
+      "b": 59999,
+      "a": 61400,
+      "at": 1796147547173
+     },
+     "rt": {
+      "stBuyFee": 0.2245,
+      "stSellFee": 0.23,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضهرم9028",
+     "type": "C",
+     "side": -1,
+     "prem": 37450,
+     "qty": 8,
+     "K": 68000,
+     "days": 16,
+     "end": 20261216,
+     "at": 1796027340000,
+     "exits": [],
+     "lp": {
+      "l": 38699,
+      "c": 38305,
+      "b": 38699,
+      "a": 38700,
+      "at": 1796147547173
+     },
+     "rt": {
+      "stBuyFee": 0.2245,
+      "stSellFee": 0.23,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    }
+   ],
+   "size": 1000,
+   "stockName": "اهرم",
+   "stockCode": "17914401175772326",
+   "ref": "102800",
+   "target": "5793620",
+   "note": "",
+   "dmax": {
+    "day": "2026-12-01",
+    "pnl": 9430800,
+    "at": 1796107952851
+   }
+  },
+  {
+   "id": "pmx30uggr8vtk",
+   "name": "کاورد کال خرید اهرم+فروش ضهرم9028 مورخ 1405.09.09",
+   "at": 1796028240000,
+   "upd": 1796141207105,
+   "status": "closed",
+   "legs": [
+    {
+     "on": true,
+     "sym": "اهرم",
+     "type": "S",
+     "side": 1,
+     "prem": 102302,
+     "qty": 1000,
+     "K": null,
+     "days": null,
+     "end": null,
+     "lp": {
+      "l": 106333,
+      "c": 107451,
+      "b": 0,
+      "a": 0,
+      "at": 1796108454715
+     },
+     "at": 1796028240000,
+     "exits": [
+      {
+       "id": "xmx4clm6niw17",
+       "qty": 1000,
+       "px": 106370,
+       "at": 1796108400000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.2245,
+        "stSellFee": 0.23,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.2245,
+      "stSellFee": 0.23,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضهرم9028",
+     "type": "C",
+     "side": -1,
+     "prem": 36500,
+     "qty": 1,
+     "K": 68000,
+     "days": 16,
+     "end": 20261216,
+     "lp": {
+      "l": 38700,
+      "c": 39679,
+      "b": 38714,
+      "a": 38970,
+      "at": 1796108454715
+     },
+     "at": 1796028240000,
+     "exits": [
+      {
+       "id": "xmx4clcofb2nr",
+       "qty": 1,
+       "px": 38995,
+       "at": 1796108400000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.2245,
+        "stSellFee": 0.23,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.2245,
+      "stSellFee": 0.23,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    }
+   ],
+   "size": 1000,
+   "stockName": "اهرم",
+   "stockCode": "17914401175772326",
+   "ref": "101929",
+   "target": "1558834",
+   "note": "",
+   "closedAt": 1796108400000
+  },
+  {
+   "id": "pmx4expgllk5f",
+   "name": "کاورد کال خرید فولاد+فروش ضفلا1228 مورخ 1405.09.10",
+   "at": 1796106840000,
+   "upd": 1796113629827,
+   "status": "open",
+   "legs": [
+    {
+     "on": true,
+     "sym": "فولاد",
+     "type": "S",
+     "side": 1,
+     "prem": 6080,
+     "qty": 4000,
+     "K": null,
+     "days": null,
+     "end": null,
+     "lp": {
+      "l": 5880,
+      "c": 5970,
+      "b": 0,
+      "a": 0,
+      "at": 1796147547173
+     },
+     "at": 1796106840000,
+     "exits": [],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضفلا1228",
+     "type": "C",
+     "side": -1,
+     "prem": 3500,
+     "qty": 4,
+     "K": 3500,
+     "days": 85,
+     "end": 20270224,
+     "lp": {
+      "l": 2776,
+      "c": 2829,
+      "b": 1505,
+      "a": 0,
+      "at": 1796147547173
+     },
+     "at": 1796106840000,
+     "exits": [],
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "فولاد",
+     "type": "S",
+     "side": 1,
+     "prem": 6080,
+     "qty": 4000,
+     "K": null,
+     "days": null,
+     "end": null,
+     "at": 1796112900000,
+     "exits": [],
+     "lp": {
+      "l": 5880,
+      "c": 5970,
+      "b": 0,
+      "a": 0,
+      "at": 1796147547173
+     },
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضفلا1228",
+     "type": "C",
+     "side": -1,
+     "prem": 2800,
+     "qty": 4,
+     "K": 3500,
+     "days": 85,
+     "end": 20270224,
+     "at": 1796112900000,
+     "exits": [],
+     "lp": {
+      "l": 2776,
+      "c": 2829,
+      "b": 1505,
+      "a": 0,
+      "at": 1796147547173
+     },
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "فولاد",
+     "type": "S",
+     "side": 1,
+     "prem": 6080,
+     "qty": 1000,
+     "K": null,
+     "days": null,
+     "end": null,
+     "at": 1796113020000,
+     "exits": [],
+     "lp": {
+      "l": 5880,
+      "c": 5970,
+      "b": 0,
+      "a": 0,
+      "at": 1796147547173
+     },
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضفلا1228",
+     "type": "C",
+     "side": -1,
+     "prem": 2800,
+     "qty": 1,
+     "K": 3500,
+     "days": 85,
+     "end": 20270224,
+     "at": 1796113020000,
+     "exits": [],
+     "lp": {
+      "l": 2776,
+      "c": 2829,
+      "b": 1505,
+      "a": 0,
+      "at": 1796147547173
+     },
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "فولاد",
+     "type": "S",
+     "side": 1,
+     "prem": 6080,
+     "qty": 1000,
+     "K": null,
+     "days": null,
+     "end": null,
+     "at": 1796113080000,
+     "exits": [],
+     "lp": {
+      "l": 5880,
+      "c": 5970,
+      "b": 0,
+      "a": 0,
+      "at": 1796147547173
+     },
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضفلا1228",
+     "type": "C",
+     "side": -1,
+     "prem": 2800,
+     "qty": 1,
+     "K": 3500,
+     "days": 85,
+     "end": 20270224,
+     "at": 1796113080000,
+     "exits": [],
+     "lp": {
+      "l": 2776,
+      "c": 2829,
+      "b": 1505,
+      "a": 0,
+      "at": 1796147547173
+     },
+     "rt": {
+      "stBuyFee": 0.3712,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    }
+   ],
+   "size": 1000,
+   "stockName": "فولاد",
+   "stockCode": "46348559193224090",
+   "ref": "5810",
+   "target": "4500000",
+   "note": "",
+   "dmax": {
+    "day": "2026-12-01",
+    "pnl": 537630.4000000004,
+    "at": 1796114252953
+   }
+  },
+  {
+   "id": "pmx4xp1mlwj7y",
+   "name": "بول کال بساما مورخ 1405/07/25",
+   "at": 1792221900000,
+   "upd": 1796151442285,
+   "status": "open",
+   "legs": [
+    {
+     "on": true,
+     "sym": "ضبساما731",
+     "type": "C",
+     "side": 1,
+     "prem": 380,
+     "qty": 1,
+     "K": 13000,
+     "days": 0,
+     "end": 20261201,
+     "lp": {
+      "l": 2005,
+      "c": 2005,
+      "b": 2050,
+      "a": 3993,
+      "at": 1796139905249
+     },
+     "at": 1792221900000,
+     "exits": [
+      {
+       "id": "xmx4y9v76nhf0",
+       "qty": 1,
+       "px": 14270,
+       "at": 1792335600000,
+       "kind": "def",
+       "rt": {
+        "stBuyFee": 0.36325,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.36325,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضبساما731",
+     "type": "C",
+     "side": 1,
+     "prem": 164,
+     "qty": 140,
+     "K": 13000,
+     "days": 0,
+     "end": 20261201,
+     "at": 1792221900000,
+     "exits": [
+      {
+       "id": "xmx4xuugphi7b0",
+       "qty": 50,
+       "px": 13000,
+       "at": 1792335600000,
+       "kind": "ex_stock",
+       "rt": {
+        "stBuyFee": 0.36325,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false,
+       "linkId": "smx4xuugp0xyf"
+      },
+      {
+       "id": "xmx4y6kssu7rb",
+       "qty": 40,
+       "px": 70,
+       "at": 1792308600000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.36325,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      },
+      {
+       "id": "xmx4y7bu3o8pa",
+       "qty": 50,
+       "px": 39,
+       "at": 1792313400000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.36325,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.36325,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضبساما734",
+     "type": "C",
+     "side": -1,
+     "prem": 1,
+     "qty": 1,
+     "K": 13000,
+     "days": 0,
+     "end": 20261201,
+     "at": 1792221900000,
+     "exits": [
+      {
+       "id": "xmx4xthp58a98",
+       "qty": 1,
+       "px": 0,
+       "at": 1792335600000,
+       "kind": "lapse",
+       "rt": {
+        "stBuyFee": 0.36325,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.36325,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "ضبساما732",
+     "type": "C",
+     "side": -1,
+     "prem": 7,
+     "qty": 101,
+     "K": 14000,
+     "days": 0,
+     "end": 20261201,
+     "at": 1792221900000,
+     "exits": [
+      {
+       "id": "xmx4yczrs5vvw",
+       "qty": 50,
+       "px": 1,
+       "at": 1792308420000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.36325,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      },
+      {
+       "id": "xmx4yhpae1mfw",
+       "qty": 3,
+       "px": 14270,
+       "at": 1792335600000,
+       "kind": "exercise",
+       "rt": {
+        "stBuyFee": 0.36325,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      },
+      {
+       "id": "xmx4yi01x45hj",
+       "qty": 47,
+       "px": 0,
+       "at": 1792335600000,
+       "kind": "lapse",
+       "rt": {
+        "stBuyFee": 0.36325,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      },
+      {
+       "id": "xmx526i6tudz0",
+       "qty": 1,
+       "px": 8,
+       "at": 1792308660000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.36325,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       }
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.36325,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "on": true,
+     "sym": "بساما",
+     "type": "S",
+     "side": 1,
+     "prem": 13000,
+     "qty": 50000,
+     "K": null,
+     "days": null,
+     "end": null,
+     "id": "smx4xuugp0xyf",
+     "fromEx": "xmx4xuugphi7b0",
+     "lp": {
+      "l": 11750,
+      "c": 11780,
+      "b": 0,
+      "a": 0,
+      "at": 1796147547173
+     },
+     "at": 1792335600000,
+     "exits": [
+      {
+       "id": "xmx4ykb2tch7d",
+       "qty": 7000,
+       "px": 11370,
+       "at": 1793425500000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.36325,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       },
+       "rtEst": false
+      },
+      {
+       "id": "xmx502xal40o1",
+       "qty": 464,
+       "px": 10750,
+       "at": 1793688600000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.36325,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       }
+      },
+      {
+       "id": "xmx503n4kjwei",
+       "qty": 536,
+       "px": 10610,
+       "at": 1793689620000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.36325,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       }
+      },
+      {
+       "id": "xmx504du4j21p",
+       "qty": 4000,
+       "px": 10740,
+       "at": 1793689680000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.36325,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       }
+      },
+      {
+       "id": "xmx505a7vllgj",
+       "qty": 5000,
+       "px": 10770,
+       "at": 1793690100000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.36325,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       }
+      },
+      {
+       "id": "xmx5074xem1es",
+       "qty": 547,
+       "px": 11080,
+       "at": 1793773440000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.36325,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       }
+      },
+      {
+       "id": "xmx507s4y5zxj",
+       "qty": 4453,
+       "px": 11060,
+       "at": 1793775540000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.36325,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       }
+      },
+      {
+       "id": "xmx508jmq88hg",
+       "qty": 5000,
+       "px": 11050,
+       "at": 1793775600000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.36325,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       }
+      },
+      {
+       "id": "xmx509da2mcvc",
+       "qty": 5000,
+       "px": 11230,
+       "at": 1794299700000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.36325,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       }
+      },
+      {
+       "id": "xmx50a2m9551u",
+       "qty": 5000,
+       "px": 11230,
+       "at": 1794299940000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.36325,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       }
+      },
+      {
+       "id": "xmx50aszdnk7s",
+       "qty": 5000,
+       "px": 11650,
+       "at": 1795245720000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.36325,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       }
+      },
+      {
+       "id": "xmx50bp7k7kqd",
+       "qty": 4000,
+       "px": 11550,
+       "at": 1795415160000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.36325,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       }
+      },
+      {
+       "id": "xmx50c95c3l17",
+       "qty": 1000,
+       "px": 11550,
+       "at": 1795415220000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.36325,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       }
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     },
+     "rtEst": false
+    },
+    {
+     "sym": "ضبساما927",
+     "side": -1,
+     "type": "C",
+     "K": 12000,
+     "prem": 1004,
+     "qty": 5,
+     "days": 19,
+     "end": 20261220,
+     "on": true,
+     "lp": {
+      "l": 300,
+      "c": 315,
+      "b": 297,
+      "a": 310,
+      "at": 1796147547173
+     },
+     "at": 1792828200000,
+     "exits": [
+      {
+       "id": "xmx500etjpmo3",
+       "qty": 5,
+       "px": 1000,
+       "at": 1793773260000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.36325,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       }
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.36325,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     }
+    },
+    {
+     "sym": "ضبساما927",
+     "side": -1,
+     "type": "C",
+     "K": 12000,
+     "prem": 1051,
+     "qty": 10,
+     "days": 19,
+     "end": 20261220,
+     "on": true,
+     "lp": {
+      "l": 300,
+      "c": 315,
+      "b": 297,
+      "a": 310,
+      "at": 1796147547173
+     },
+     "at": 1792828920000,
+     "exits": [
+      {
+       "id": "xmx500etjn2wh",
+       "qty": 10,
+       "px": 1000,
+       "at": 1793773260000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.36325,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       }
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.36325,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     }
+    },
+    {
+     "sym": "ضبساما927",
+     "side": -1,
+     "type": "C",
+     "K": 12000,
+     "prem": 1004,
+     "qty": 5,
+     "days": 19,
+     "end": 20261220,
+     "on": true,
+     "lp": {
+      "l": 300,
+      "c": 315,
+      "b": 297,
+      "a": 310,
+      "at": 1796147547173
+     },
+     "at": 1792828980000,
+     "exits": [
+      {
+       "id": "xmx500etjyjq7",
+       "qty": 5,
+       "px": 1000,
+       "at": 1793773260000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.36325,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       }
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.36325,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     }
+    },
+    {
+     "sym": "ضبساما929",
+     "side": -1,
+     "type": "C",
+     "K": 14000,
+     "prem": 300,
+     "qty": 20,
+     "days": 19,
+     "end": 20261220,
+     "on": true,
+     "lp": {
+      "l": 50,
+      "c": 37,
+      "b": 18,
+      "a": 45,
+      "at": 1796147547173
+     },
+     "at": 1792828080000,
+     "exits": [
+      {
+       "id": "xmx501a3a0ga5",
+       "qty": 20,
+       "px": 100,
+       "at": 1793688420000,
+       "kind": "offset",
+       "rt": {
+        "stBuyFee": 0.36325,
+        "stSellFee": 0.88,
+        "optBuyFee": 0.1,
+        "optSellFee": 0.1,
+        "exFee": 0.05,
+        "transferFee": 0.5,
+        "defFee": 1
+       }
+      }
+     ],
+     "rt": {
+      "stBuyFee": 0.36325,
+      "stSellFee": 0.88,
+      "optBuyFee": 0.1,
+      "optSellFee": 0.1,
+      "exFee": 0.05,
+      "transferFee": 0.5,
+      "defFee": 1
+     }
+    }
+   ],
+   "size": 1000,
+   "stockName": "بساما",
+   "stockCode": "41625340598198551",
+   "ref": "11750",
+   "target": "",
+   "note": "",
+   "dmax": {
+    "day": "2026-12-01",
+    "pnl": -107179741.92,
+    "at": 1796147547173
+   }
+  }
+ ]
+}
